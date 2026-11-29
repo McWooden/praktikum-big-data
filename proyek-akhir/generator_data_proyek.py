@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 # ====== ISI DENGAN NPM ANDA (STRING) ======
-NPM = "2500000000"
+NPM = "2505060070"
 # =============================================
 
 SEED = int(NPM) % 1_000_000
