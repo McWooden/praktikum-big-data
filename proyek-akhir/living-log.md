@@ -97,3 +97,36 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 ## [2026-12-01 06:19 WIB] — Milestone Tahap 1 Selesai
 - **Status:** Struktur HDFS `/user/kaky/tidarmart/...` sudah dibuat, data terunggah, dan bukti `hdfs dfs -du -h` + `hdfs fsck` sudah dicek.
 - **Langkah Berikutnya:** Masuk ke **Tahap 2 (Profiling Veracity & Variety)** menggunakan `StructType` eksplisit.
+
+## [2026-12-01 06:23 WIB] — Pertanyaan Tahap 2: Cara Pengerjaan & Bagian yang Di-screenshot
+- **Pertanyaan:** Bagaimana cara mengerjakan Tahap 2 dan bagian mana yang harus di-screenshot?
+- **Jawaban:** Gunakan `StructType` eksplisit saat membaca dari HDFS, hitung metrik veracity (total baris, `order_id` unik, `% null`, harga negatif, `approxQuantile` + IQR `qty`, variasi `kota`) ke 1 tabel ringkasan "Sebelum Pembersihan", lalu profil variasi atribut & `tags` `produk.json`. Screenshot: (1) Tabel ringkasan "Sebelum Pembersihan", (2) Tabel variasi atribut `produk.json` per kategori.
+
+## [2026-12-01 06:26 WIB] — Contoh Struktur Cell & Ekspektasi Output Tahap 2
+- **Pertanyaan:** Bagaimana bentuk cell Tahap 2 dan ekspektasi outputnya?
+- **Jawaban:** Memberikan contoh struktur cell PySpark (`StructType`, profiling veracity, kuantil + IQR, variasi atribut `produk.json`) beserta perkiraan outputnya untuk referensi pengerjaan mandiri.
+
+## [2026-12-01 06:30 WIB] — Klarifikasi Cell 2 Tahap 2
+- **Pertanyaan:** Mengapa `ringkasan_sebelum` ditulis ulang di baris akhir cell, dan apakah tabel ringkasan itu sejak IQR?
+- **Jawaban:** Menulis `ringkasan_sebelum` di baris terakhir cell Jupyter bertujuan agar DataFrame Pandas dirender sebagai tabel HTML rapi (karena assignment `=` tidak mencetak output). Tabel ringkasan tersebut merangkum seluruh metrik *veracity* dari awal (total baris, duplikat, null, harga negatif, outlier IQR, hingga variasi kota), bukan hanya dari IQR.
+
+## [2026-12-01 06:32 WIB] — Konfirmasi Output yang Di-screenshot di Tahap 2
+- **Pertanyaan:** Output kode mana saja yang perlu di-screenshot di Tahap 2?
+- **Jawaban:** (1) Output Cell 2: Tabel `ringkasan_sebelum` (bukti *Veracity*), dan (2) Output Cell 3: Tabel persentase atribut `produk.json` per kategori + Top Tags (bukti *Variety*). Cell 1 tidak perlu di-screenshot.
+
+## [2026-12-01 06:42 WIB] — Verifikasi Output Tahap 2 (`produk.json` Variety)
+- **Pertanyaan:** Apakah wajar jika di tabel atribut `produk.json` ada yang `0.0` dan `100.0` (rata kiri)?
+- **Jawaban:** **Sangat wajar dan 100% benar.** Di `generator_data_proyek.py`, hanya 4 kategori (`Buku`, `Elektronik`, `Fashion`, `Makanan`) yang diberi atribut khusus (`100.0%`), sedangkan 4 kategori lainnya tidak punya atribut khusus (`0.0%`), dan `tags` muncul acak ~30% di semua kategori. Tampilan rata kiri adalah format standar `.show()` di PySpark.
+
+## [2026-12-01 06:49 WIB] — Interpretasi Tahap 2 & Angka Aktual Dataset (`SEED 60070`)
+- **Hasil Aktual Sebelum Pembersihan:**
+  - Total Baris: `2,010,000` | Order ID Unik: `2,000,000` | Duplikat: `10,000` (`0.50%`)
+  - Null `qty`: `5,993` (`0.30%`) | Null `harga_satuan`: `6,048` (`0.30%`)
+  - Harga Negatif (`<= 0`): `2,081` (`0.10%`)
+  - Outlier `qty (> 12.0)`: `1,063` (`0.053%`)
+  - Variasi Kota: `24` variasi (seharusnya `8` kota)
+- **Interpretasi User:** `StructType` dipilih agar tipe data 100% pasti (tidak menebak seperti `inferSchema` yang juga membaca data 2×), dan tabel membuktikan adanya 5 anomali *veracity* yang siap dibersihkan di Tahap 3.
+
+## [2026-12-01 06:57 WIB] — Milestone Tahap 2 Selesai
+- **Status:** Tahap 2 (Profiling *Veracity* & *Variety*) selesai dan terverifikasi.
+- **Langkah Berikutnya:** Masuk ke **Tahap 3 (ETL & Parquet)** setelah istirahat sejenak.
