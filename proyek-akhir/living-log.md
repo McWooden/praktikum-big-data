@@ -43,6 +43,11 @@ Berikut rangkuman jujur dari diskusi, pertanyaan klarifikasi, dan *review* komen
 - **Perbedaan Partisi Parquet (`bulan` vs `kota`):** Didiskusikan efeknya terhadap *partition pruning*: `bulan` memecah menjadi 6 folder waktu (cepat untuk query tren bulanan), sedangkan `kota` memecah menjadi 8 folder kota. Dipilih `bulan`.
 - **Perbedaan Opsi Streaming (Lokal vs HDFS & `complete` vs `update`/`append`):** Setelah membandingkan efek kecepatan demo dan kompatibilitas sink, dipilih sumber **folder lokal** (cepat saat live demo tanpa menunggu `hdfs dfs -put`) dan **`complete` + `memory` sink** dengan alasan kuat bahwa pola ini **persis mengikuti Pertemuan 10**.
 - **Perbandingan Model 2 (Regresi) vs Model 3 (K-Means):** Setelah diperjelas perbedaan antara prediksi angka kontinu (`lama_kirim_hari`) dan pengelompokan pelanggan (`K-Means`), dipilih **Model 2 (Regresi)** karena paling relevan dengan **VARIAN 0 (Fokus Pembatalan & Logistik)**, dengan catatan komentar bahwa opsi lain tetap tersedia.
+- **Pembuatan Panduan & Kerangka Kerja Mandiri (Alasan Waktu Mepet):** Karena waktu pengerjaan sangat mepet, mahasiswa meminta asisten AI menyiapkan perangkat bantu agar pengerjaan lebih terstruktur namun **tetap dikerjakan sendiri** oleh mahasiswa (sesuai aturan dosen yang melarang seluruh proyek dikerjakan oleh AI):
+  - `aturan_dan_checklist.md`: pengingat larangan keras, kewajiban, dan checklist bukti/*screenshot*.
+  - `startup.md`: panduan menyalakan `uv run jupyter lab`, `start-dfs.sh`, `generator_data_proyek.py`, dan manajemen `mongodb.service` Non-AVX.
+  - 8 file panduan langkah per tahap (`tahap_01_hdfs.md` s/d `tahap_08_integrasi_penutup.md`).
+  - 1 notebook kerangka (`2505060070_Sholahuddin Ahmad_Proyek.ipynb`) yang baru berisi sel `spark_init` mandiri dan kerangka `# TODO` untuk diisi & dieksekusi sendiri oleh mahasiswa.
 
 ---
 
