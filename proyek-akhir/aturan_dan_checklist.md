@@ -39,8 +39,9 @@ Dokumen ini menjadi pengingat wajib selama pengerjaan **TidarMart Data Platform*
      - Metode Kuantil + IQR pada profiling outlier `qty` (Tahap 2).
      - Penggunaan `outputMode("complete")` + `format("memory")` persis pola Pertemuan 10 & alasan folder lokal pada Streaming (Tahap 6).
      - Alasan memilih Model 2 Regresi `lama_kirim_hari` dibanding Model 3 K-Means (Tahap 7).
-3. **Git / Riwayat Versi:**
+3. **Git / Riwayat Versi & Living Log:**
    - ✅ Lakukan *commit* berkala per tahap/fase sesuai anjuran soal agar progres pengerjaan terlacak.
+   - ✅ **Aturan Living Log (`living-log.md`):** Setiap pertanyaan Huddin terkait `proyek-akhir` wajib dicatat di `living-log.md` beserta **tanggal dan jamnya** (jika masih bertanya di topik yang sama, cukup dicatat rentang waktunya dari kapan sampai kapan).
 
 ---
 
