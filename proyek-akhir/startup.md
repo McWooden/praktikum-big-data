@@ -21,6 +21,9 @@ Lalu buka `proyek-akhir/2505060070_Sholahuddin Ahmad_Proyek.ipynb`.
 ## 2. Menyalakan & Mematikan HDFS (Tahap 1 s/d 8)
 HDFS (`Hadoop 3.4.3`) dibutuhkan untuk menyimpan data mentah, Parquet bersih, dan model MLlib.
 ```bash
+# Pastikan layanan SSH aktif (dibutuhkan oleh start-dfs.sh)
+sudo systemctl start sshd
+
 # Menyalakan NameNode & DataNode
 start-dfs.sh
 

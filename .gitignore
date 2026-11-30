@@ -28,6 +28,7 @@ Thumbs.db
 
 # Big Data / Datasets
 data/
+data_proyek/
 datasets/
 *.parquet
 *.csv.gz

@@ -65,3 +65,35 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 - **Keputusan/Solusi:**
   1. Di sesi ini, saya selalu menerima waktu lokal terbaru di metadata setiap giliran, jadi saya akan langsung menambahkan (*append*) ringkasan pertanyaan & keputusan Anda ke `proyek-akhir/living-log.md`.
   2. Agar aturan ini diingat terus di percakapan baru juga, Anda bisa memakai slash command `/learn` untuk menyimpannya sebagai aturan workspace.
+
+## [2026-11-30 07:57 WIB] — Komitmen Waktu Pengerjaan (12 Jam)
+- **Catatan:** Target pengerjaan `proyek-akhir` selama **12 jam** (10 jam persiapan/asah kapak, 2 jam eksekusi).
+- **Status:** Siap jalan.
+
+## [2026-11-30 23:47 WIB] — Pertanyaan Generator Data (`generator_data_proyek.py`)
+- **Pertanyaan:** Apakah generator data dieksekusi di awal atau di tahap tertentu, dan apakah sudah siap dijalankan (mengingat NPM/VARIAN)?
+- **Jawaban:** Dieksekusi **sekali di awal** (Tahap 0, sebelum masuk Tahap 1 HDFS). Tidak ada bagian lain yang boleh diubah selain `NPM = "2505060070"`.
+
+## [2026-11-30 23:52 WIB] — Milestone Tahap 0 Selesai
+- **Status:** JupyterLab aktif, HDFS (`start-dfs.sh`) aktif, dan `generator_data_proyek.py` sudah dijalankan.
+- **Langkah Berikutnya:** Simpan `NPM`, `SEED`, `VARIAN` ke `2505060070_Sholahuddin Ahmad_Info.txt`, lalu lanjut ke **Tahap 1 (HDFS)**.
+
+## [2026-11-30 23:53 WIB] — Menambahkan `data_proyek/` ke `.gitignore`
+- **Pertanyaan:** Apakah `data_proyek/` (2 juta baris, ±200 MB) bisa ditambahkan ke `.gitignore` karena tidak untuk di-upload?
+- **Keputusan:** Ya, sangat disarankan. Ditambahkan `proyek-akhir/data_proyek/` ke `.gitignore`.
+
+## [2026-11-30 23:56 WIB] — Troubleshooting #1: `start-dfs.sh` Gagal (`ssh: connect to host localhost port 22: Connection refused`)
+- **Masalah:** `start-dfs.sh` gagal menyalakan NameNode/DataNode karena koneksi SSH ke `localhost:22` ditolak, sehingga `hdfs dfsadmin -report` error `Connection refused` ke `localhost:9000`.
+- **Penyebab:** Layanan `sshd` (OpenSSH daemon) belum aktif di Arch Linux.
+- **Solusi:** Jalankan `sudo systemctl start sshd` terlebih dahulu, baru ulangi `start-dfs.sh` dan cek `jps`.
+
+## [2026-11-30 23:58 WIB] — Pembaruan `startup.md`
+- **Catatan:** Menambahkan `sudo systemctl start sshd` ke bagian startup HDFS di `startup.md` agar tidak terlewat di sesi berikutnya.
+
+## [2026-12-01 00:07 WIB] — Masuk Tahap 1: Ingesti HDFS
+- **Pertanyaan:** Cara `mkdir` & `put` di HDFS, validasi alasan pemisahan `raw` vs `curated`, serta asal & arti `replication = 1`.
+- **Catatan:** Pemahaman user tentang `raw` sebagai checkpoint/immutable & `curated` sebagai sumber olahan sudah tepat. `replication = 1` berasal dari `hdfs-site.xml` (`dfs.replication=1`) karena mode *pseudo-distributed* (1 DataNode), berbeda dengan klaster nyata yang umumnya memakai `replication = 3`.
+
+## [2026-12-01 06:19 WIB] — Milestone Tahap 1 Selesai
+- **Status:** Struktur HDFS `/user/kaky/tidarmart/...` sudah dibuat, data terunggah, dan bukti `hdfs dfs -du -h` + `hdfs fsck` sudah dicek.
+- **Langkah Berikutnya:** Masuk ke **Tahap 2 (Profiling Veracity & Variety)** menggunakan `StructType` eksplisit.
