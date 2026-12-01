@@ -210,3 +210,38 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 ## [2026-12-01 22:01 WIB] — Milestone Tahap 4 Selesai -> Masuk Tahap 5 (MongoDB)
 - **Status:** Tahap 4 (Analitik Batch A–E & Varian 0: F–H) selesai.
 - **Langkah Berikutnya:** Nyalakan `sudo systemctl start mongodb` (Non-AVX), lalu kerjakan Tahap 5.
+
+## [2026-12-01 22:24 WIB] — Penjelasan Perbedaan MongoDB AVX vs Non-AVX
+- **Pertanyaan:** Apa perbedaan MongoDB Non-AVX dan AVX?
+- **Jawaban:** MongoDB AVX memakai set instruksi CPU modern (AVX) dan langsung *crash* (`Illegal instruction`) jika CPU tidak mendukungnya. MongoDB Non-AVX (`v4.4.29`) dikompilasi tanpa instruksi AVX agar kompatibel dengan CPU non-AVX, dengan fitur query, indeks, dan PyMongo yang sama persis.
+
+## [2026-12-01 22:31 WIB] — Struktur Cell Tahap 5 (MongoDB)
+- **Status:** `mongosh` ping berhasil (`ok: 1`).
+- **Rencana Cell:** (1) Muat `pelanggan.json` & `produk.json` via `json.loads` (tipe native Python), (2) Hitung Profil Pelanggan 360 di Spark + simpan batch 5.000 via `toLocalIterator()`, (3) Uji indeks `pelanggan_id` (`COLLSCAN` vs `IXSCAN`) + 5 operasi MongoDB.
+
+## [2026-12-01 22:45 WIB] — Pertanyaan: Replikasi di MongoDB vs HDFS
+- **Pertanyaan:** Apakah MongoDB juga memiliki replikasi (salinan) seperti HDFS?
+- **Jawaban:** Ya, di MongoDB disebut **Replica Set** (1 *Primary* + beberapa *Secondary* untuk *high availability*). Di laptop kita saat ini berjalan mode **Standalone** (1 node tunggal, mirip HDFS `replication = 1`).
+
+## [2026-12-01 22:50 WIB] — Pertajam Interpretasi Tahap 5 (NoSQL vs Parquet/HDFS & Indexing)
+- **Pertanyaan:** Bagaimana menyusun argumen yang kuat untuk kecocokan `produk` di MongoDB, hasil indeks, dan 2 skenario Parquet/HDFS vs MongoDB?
+- **Jawaban:**
+  1. `produk` cocok di MongoDB karena **skema bervariasi per kategori** (`garansi_bulan`, `ukuran`, `penerbit`, `tags` array) tanpa membuang kolom `NULL` seperti di SQL.
+  2. Indeks mengubah `COLLSCAN` (scan 50k dokumen) menjadi `IXSCAN` (lompat langsung via B-Tree).
+  3. **Parquet/HDFS** untuk analitik batch jutaan baris (OLAP/ML); **MongoDB** untuk *lookup* cepat 1–beberapa dokumen & katalog fleksibel di aplikasi/API (OLTP).
+
+## [2026-12-01 22:54 WIB] — Pemahaman Trade-off Indeks MongoDB
+- **Insight User:** Indeks mempercepat pembacaan (seperti rangkuman/daftar isi), namun membuat operasi tulis lebih berat karena harus memperbarui indeks juga.
+- **Konfirmasi:** Tepat sekali! Indeks B-Tree mempercepat `find()` (`IXSCAN`), sedangkan saat `insert`/`update` memang ada sedikit overhead memperbarui indeks—itulah mengapa indeks dibuat *setelah* proses *bulk insert* 50.000 dokumen selesai.
+
+## [2026-12-01 22:58 WIB] — Analogi Cara Kerja Indeks B-Tree (`COLLSCAN` vs `IXSCAN`)
+- **Pertanyaan:** Bagaimana alur "melompat" pada indeks sehingga *scope* pencarian jauh lebih sedikit?
+- **Jawaban:** Indeks B-Tree menyimpan nilai `pelanggan_id` secara **terurut** beserta alamat dokumennya. Saat mencari `12345`, MongoDB membelah rentang pencarian (seperti *binary search* / kamus) sehingga hanya butuh ~3–4 lompatan untuk menemukan alamat dokumen, bukan memeriksa 50.000 dokumen satu per satu.
+
+## [2026-12-01 23:00 WIB] — Analogi Indeks vs `object`/`dict`
+- **Pertanyaan:** Apakah indeks bekerja seperti `object`/`dict` yang langsung menuju nilainya?
+- **Jawaban:** Ya, mirip dengan `dict`/`object` (tidak perlu looping semua data). Bedanya, `dict` memakai *Hash Table* di RAM, sedangkan indeks database memakai **B-Tree** di disk agar selain mencari nilai persis (`=`), juga bisa mencari rentang (`$gt`, `$lt`) dan mengurutkan (`$sort`).
+
+## [2026-12-01 23:02 WIB] — Penyempurnaan Kalimat Interpretasi Tahap 5
+- **Permintaan:** Merapikan kalimat interpretasi Tahap 5 (kecocokan `produk.json` di MongoDB, hasil uji indeks, dan 2 skenario Parquet/HDFS vs MongoDB).
+- **Status:** Disusun versi rapi untuk langsung dipakai di sel Markdown Tahap 5.
