@@ -130,3 +130,43 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 ## [2026-12-01 06:57 WIB] — Milestone Tahap 2 Selesai
 - **Status:** Tahap 2 (Profiling *Veracity* & *Variety*) selesai dan terverifikasi.
 - **Langkah Berikutnya:** Masuk ke **Tahap 3 (ETL & Parquet)** setelah istirahat sejenak.
+
+## [2026-12-01 07:48 WIB] — Pertanyaan & Struktur Cell Tahap 3 (ETL & Parquet)
+- **Pertanyaan:** Cara kerja `dropDuplicates`, urutan buang `NaN` vs duplikat, pengertian IQR & outlier `999`, tabel sebelum vs sesudah, serta struktur cell Tahap 3.
+- **Jawaban:** `dropDuplicates(["order_id"])` menyisakan 1 baris per `order_id` (urutan terbaik: filter `NaN`/negatif/outlier dulu baru `dropDuplicates`). IQR adalah rentang tengah (`Q3 - Q1`) untuk mendeteksi outlier ekstrem (`> 12.0`, yaitu `999`). Tabel Tahap 3 menggabungkan `ringkasan_sebelum` dan `ringkasan_sesudah` berdampingan.
+
+## [2026-12-01 07:50 WIB] — Klarifikasi Logika `Null qty = 0` Sesudah Pembersihan
+- **Pertanyaan:** Mengapa di tabel sesudah pembersihan `Null qty` menjadi `0`? Apakah diisi dari histori atau karena dibuang?
+- **Jawaban:** Menjadi `0` **karena baris yang `qty`-nya null sudah dibuang** (bukan diisi dari histori). Total baris ikut berkurang sekitar ~0,75% (~15 ribu baris rusak) + ~0,5% duplikat, sehingga sisa data bersih ~1,985 juta baris 100% valid tanpa angka tebakan.
+
+## [2026-12-01 07:52 WIB] — Konfirmasi Urutan Pembersihan Tahap 3
+- **Keputusan:** Urutan pembersihan dikunci: filter keluar `NaN` (`qty`/`harga_satuan`), harga negatif, dan outlier `qty` terlebih dahulu, baru `dropDuplicates(["order_id"])`.
+
+## [2026-12-01 07:56 WIB] — Diskusi Ringan: Arch/CachyOS Native vs Ubuntu VM
+- **Pertanyaan:** Apakah menjalankan Big Data di Arch Linux lebih ringan daripada Ubuntu?
+- **Jawaban:** Ya, terutama karena berjalan **native (bare-metal)** tanpa overhead VirtualBox VM serta minim background daemon (seperti `snapd`), sehingga RAM & CPU lebih lega untuk JVM Spark dan Hadoop.
+
+## [2026-12-01 07:57 WIB] — Catatan Perbandingan Arch/CachyOS Native vs Ubuntu VM
+- **Permintaan:** Membuat ringkasan perkiraan perbandingan kecepatan Arch Linux (`uv`) vs Ubuntu VirtualBox (`conda`).
+- **Tindakan:** Dibuat [perbandingan_arch_vs_ubuntu_vm.md](file:///mnt/alterra/repos/praktikum-big-data/proyek-akhir/perbandingan_arch_vs_ubuntu_vm.md) (estimasi teknis ~20–35% lebih responsif secara keseluruhan karena *bare-metal* I/O & minim overhead VM).
+
+## [2026-12-01 08:04 WIB] — Pembaruan Perbandingan: `pacman` & Eksplorasi Arch Linux
+- **Catatan:** Menambahkan poin kemudahan instalasi (`pacman` + AUR vs `apt`/`snap`) dan transparansi eksplorasi sistem (`systemd`, Arch Wiki) ke `perbandingan_arch_vs_ubuntu_vm.md`.
+
+## [2026-12-01 08:12 WIB] — Rekap Justifikasi Tahap 3 & Benchmark CSV vs Parquet
+- **Benchmark User (CSV vs Parquet):** Waktu eksekusi 3× uji: `[5:3, 8:2, 5:2]` detik (Parquet konsisten **~2–4× lebih cepat** dari CSV).
+- **Rekap Justifikasi:**
+  - Pembersihan: buang `NaN` (<0,6%) & harga negatif (0,1%) agar tidak mengarang harga; buang outlier `qty > 12.0` (0,053%) berdasar IQR; `dropDuplicates(["order_id"])`; `initcap(trim(kota))`.
+  - Partisi `bulan`: 6 partisi rapi, mempercepat *partition pruning* tren waktu, menghindari *small files*.
+
+## [2026-12-01 08:23 WIB] — Penjelasan Konsep: Outlier `qty` & `initcap()`
+- **Pertanyaan:** Apa itu outlier `qty` dan apa fungsi `initcap`?
+- **Jawaban:** Outlier `qty` adalah nilai ekstrem/nyeleneh (`qty = 999`) yang jauh di luar kebiasaan normal pembelian (`1–7`). `initcap()` mengubah huruf pertama setiap kata menjadi kapital (`"SEMARANG"` / `"semarang"` -> `"Semarang"`).
+
+## [2026-12-01 08:31 WIB] — Penjelasan `partitionBy("bulan")` (Sebelum vs Sesudah)
+- **Pertanyaan:** Bagaimana kondisi sebelumnya tanpa partisi, solusi `partitionBy("bulan")`, dan efeknya?
+- **Jawaban:** Sebelumnya semua ~1,98 juta baris tercampur sehingga query bulan tertentu harus membaca seluruh data. Dengan `partitionBy("bulan")`, HDFS membagi ke 6 folder (`2026-01` s/d `2026-06`), sehingga query waktu hanya membaca folder terkait (*partition pruning*) dan jumlah file tetap rapi.
+
+## [2026-12-01 08:35 WIB] — Milestone Tahap 3 Selesai
+- **Status:** Tahap 3 (ETL, Parquet `partitionBy("bulan")`, komparasi CSV vs Parquet, tabel Sebelum vs Sesudah) selesai dan dipersiapkan untuk `git push`.
+- **Langkah Berikutnya:** Masuk ke **Tahap 4 (Analitik Batch A–E & Varian 0: F, G, H)**.
