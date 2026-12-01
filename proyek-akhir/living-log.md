@@ -202,3 +202,11 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
   - `4G`: Grafik `grafik_4g_pembatalan_jarak.png` tersimpan; pembatalan naik seiring jarak pengiriman.
   - `4H`: Top 3 kota paling merugi: **Kebumen (`Rp 63,95 M`, 53.693 batal)**, **Yogyakarta (`Rp 61,63 M`, 52.510 batal)**, **Solo (`Rp 60,86 M`, 51.112 batal)**.
 - **Catatan:** `E10` = $\times 10^{10}$ (puluhan miliar rupiah), dan ~50.000 batal/kota wajar karena ~20% dari ~250.000 transaksi/kota.
+
+## [2026-12-01 21:53 WIB] — Penjelasan Istilah Bisnis 4H: SLA Logistik & Mitigasi COD
+- **Pertanyaan:** Apa maksud perbaikan SLA logistik dan mitigasi COD pada interpretasi 4H?
+- **Jawaban:** **Perbaikan SLA logistik** berarti mempercepat/menjamin batas waktu pengiriman (misal lewat hub regional atau kurir lebih cepat) agar `lama_kirim_hari` turun. **Mitigasi COD** berarti mengurangi risiko batal pada bayar di tempat (misal verifikasi konfirmasi/OTP, batas maksimal nominal COD, atau syarat riwayat pelanggan baik).
+
+## [2026-12-01 22:01 WIB] — Milestone Tahap 4 Selesai -> Masuk Tahap 5 (MongoDB)
+- **Status:** Tahap 4 (Analitik Batch A–E & Varian 0: F–H) selesai.
+- **Langkah Berikutnya:** Nyalakan `sudo systemctl start mongodb` (Non-AVX), lalu kerjakan Tahap 5.
