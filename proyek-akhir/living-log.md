@@ -170,3 +170,35 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 ## [2026-12-01 08:35 WIB] — Milestone Tahap 3 Selesai
 - **Status:** Tahap 3 (ETL, Parquet `partitionBy("bulan")`, komparasi CSV vs Parquet, tabel Sebelum vs Sesudah) selesai dan dipersiapkan untuk `git push`.
 - **Langkah Berikutnya:** Masuk ke **Tahap 4 (Analitik Batch A–E & Varian 0: F, G, H)**.
+
+## [2026-12-01 08:45 WIB] — Diskusi Tahap 4: Struktur Cell, Screenshot, & Ekspektasi Output
+- **Pertanyaan:** Bagaimana struktur cell Tahap 4 (A–E dan Varian 0: F–H), bagian mana yang di-screenshot, dan ekspektasi outputnya?
+- **Jawaban:** Memberikan kerangka 2 cell utama (4A–4E dan 4F–4H), dengan `F.broadcast()` untuk join, Window `lag`/`dense_rank`/`rowsBetween`, Spark SQL + `explain()`, serta grafik bucket `jarak_km` (PNG) untuk 4G.
+
+## [2026-12-01 08:51 WIB] — Verifikasi Output Tahap 4A–4E
+- **Status:** Seluruh output 4A–4E **100% valid**.
+- **Bukti Kunci:**
+  - `4B`: Tren bulanan 2026-01 s/d 2026-06 (Februari turun `-9.47%` karena jumlah hari lebih sedikit, Maret rebound `+10.43%`).
+  - `4E`: `Selisih baris DataFrame vs SQL: 0` dengan *Physical Plan* identik (`BroadcastHashJoin` + `WindowGroupLimit` + `Window`).
+
+## [2026-12-01 08:53 WIB] — Penjelasan Tampilan `Physical Plan` (`explain()`)
+- **Pertanyaan:** Apakah `Physical Plan` memang ditampilkan dan bentuknya miring berjenjang?
+- **Jawaban:** Ya, wajib ditampilkan sesuai instruksi Tahap 4E (`explain()`). Bentuk berjenjang (*tree*) adalah format standar Spark: eksekusi dimulai dari paling bawah/dalam (`FileScan` & `BroadcastExchange`) naik ke `BroadcastHashJoin`, `HashAggregate`, `Window`, dan `Filter`.
+
+## [2026-12-01 08:55 WIB] — Klarifikasi Screenshot Wajib di PDF
+- **Pertanyaan:** Apakah ada screenshot wajib dari tahap sebelumnya yang terlewat dari PDF?
+- **Jawaban:** Tidak ada yang terlewat. Di PDF, satu-satunya **screenshot wajib** hanyalah **Spark UI (`port 4040`) di Tahap 8**, plus **grafik 4G** dan **diagram arsitektur**. Untuk Tahap 1–4 (`hdfs fsck`, tabel veracity, CSV vs Parquet, `explain()`), PDF meminta **bukti/tabel hasil** di Laporan & Slide (boleh berupa teks/tabel yang disalin, atau screenshot bila ingin praktis).
+
+## [2026-12-01 10:00 WIB] — Contoh Kalimat Interpretasi Bisnis Tahap 4A–4E
+- **Pertanyaan:** Apa maksud "1 kalimat interpretasi bisnis per analisis" dan apa yang dikomentari?
+- **Jawaban:** Menjelaskan makna bisnis/tindakan dari angka tabel (bukan sekadar membaca ulang angka), misalnya prioritas stok kategori terlaris (4A), pola musiman bulanan (4B), penyesuaian promo per kota (4C), pemantauan tren halus via MA-7 (4D), dan fleksibilitas SQL vs DataFrame dengan performa identik (4E).
+
+## [2026-12-01 15:02 WIB] — Pemahaman Tahap 4E (*Catalyst Optimizer* & *Equivalence Testing*)
+- **Catatan:** Paham bahwa uji `exceptAll(...).count() == 0` adalah standar *equivalence testing*, dan bahwa Spark SQL maupun PySpark DataFrame API sama-sama dikompilasi oleh *Catalyst Optimizer*, sehingga tim analitik bebas memilih SQL atau PySpark tanpa takut beda hasil maupun performa.
+
+## [2026-12-01 15:20 WIB] — Hasil & Interpretasi Varian 0 (`4F–4H`)
+- **Temuan Aktual:**
+  - `4F`: COD paling sering dibatalkan (`27,18%` vs ~`17,8–17,9%` metode lain); kombinasi tertinggi **Kebumen + COD (`29,34%`)**.
+  - `4G`: Grafik `grafik_4g_pembatalan_jarak.png` tersimpan; pembatalan naik seiring jarak pengiriman.
+  - `4H`: Top 3 kota paling merugi: **Kebumen (`Rp 63,95 M`, 53.693 batal)**, **Yogyakarta (`Rp 61,63 M`, 52.510 batal)**, **Solo (`Rp 60,86 M`, 51.112 batal)**.
+- **Catatan:** `E10` = $\times 10^{10}$ (puluhan miliar rupiah), dan ~50.000 batal/kota wajar karena ~20% dari ~250.000 transaksi/kota.
