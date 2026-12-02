@@ -245,3 +245,17 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 ## [2026-12-01 23:02 WIB] — Penyempurnaan Kalimat Interpretasi Tahap 5
 - **Permintaan:** Merapikan kalimat interpretasi Tahap 5 (kecocokan `produk.json` di MongoDB, hasil uji indeks, dan 2 skenario Parquet/HDFS vs MongoDB).
 - **Status:** Disusun versi rapi untuk langsung dipakai di sel Markdown Tahap 5.
+
+## [2026-12-02 06:38 WIB] — Masuk Tahap 6: Brainstorming Cell Structured Streaming
+- **Status:** MongoDB sudah dimatikan. Masuk Tahap 6.
+- **Rencana Cell:** Dibagi menjadi **3 cell**: (1) Hitung P99.9 + `readStream` + start 2 query (`complete+memory` & `append+parquet`), (2) Copy `stream_01..10.csv` + `processAllAvailable()` ("Hasil Sebelum"), (3) Copy `stream_11..20.csv` + `processAllAvailable()` ("Hasil Sesudah") + `query.stop()`.
+
+## [2026-12-02 06:48 WIB] — Milestone Tahap 6 Selesai & Interpretasi Streaming
+- **Bukti Aktual:**
+  - Sebelum (`stream_01..10`): Solo (06:00–07:00) `242` pesanan (`Rp 2,07 M`), Anomali `26`.
+  - Sesudah (`stream_11..20`): Solo (06:00–07:00) naik ke `536` pesanan (`Rp 2,42 M`), Anomali naik ke `48`.
+  - `Streaming aktif tersisa: 0`.
+- **Interpretasi:** Sumber lokal (`stream_staging/`) dipilih untuk kecepatan & kestabilan simulasi live demo (dibanding latensi `hdfs dfs -put`); `complete` + `memory` dipakai untuk agregasi window (pola Pertemuan 10) agar bisa di-query `spark.sql()`, sedangkan `append` + `parquet` untuk filter anomali *stateless*.
+
+## [2026-12-02 07:01 WIB] — Masuk Tahap 7: Machine Learning dengan MLlib
+- **Rencana Cell:** 3 cell utama: (1) Model 1 Klasifikasi Pembatalan (`LR` vs `RF` dgn `weightCol`), (2) Model 2 Regresi `lama_kirim_hari` (`LR` vs `RFRegressor`), (3) Eksperimen peningkatan + simpan & verifikasi `PipelineModel.load()` dari HDFS.

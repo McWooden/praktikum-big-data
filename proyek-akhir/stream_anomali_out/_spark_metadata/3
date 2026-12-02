@@ -1,0 +1,3 @@
+v1
+{"path":"file:///mnt/alterra/repos/praktikum-big-data/proyek-akhir/stream_anomali_out/part-00000-420759ec-48e6-4b40-a0c3-2c1548b3c078-c000.snappy.parquet","size":4264,"isDir":false,"modificationTime":1796168548547,"blockReplication":1,"blockSize":33554432,"action":"add"}
+{"path":"file:///mnt/alterra/repos/praktikum-big-data/proyek-akhir/stream_anomali_out/part-00001-6f71a1c3-baf0-41fe-a92f-4ebf6f23e994-c000.snappy.parquet","size":4127,"isDir":false,"modificationTime":1796168548623,"blockReplication":1,"blockSize":33554432,"action":"add"}
