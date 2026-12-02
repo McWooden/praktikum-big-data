@@ -341,3 +341,19 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 ## [2026-12-02 13:03 WIB] — Milestone Tahap 7 Selesai -> Masuk Tahap 8 (Integrasi & Optimasi)
 - **Status:** Tahap 7 (MLlib Model 1 & Model 2 + simpan/load HDFS) selesai.
 - **Rencana Tahap 8:** (1) Integrasi `PipelineModel` Model 1 ke data stream + filter `risiko_batal >= 0.5`, (2) Studi sumber daya `shuffle.partitions = 4 vs 200` + screenshot Spark UI `http://localhost:4040` **sebelum `spark.stop()`**.
+
+## [2026-12-02 23:06 WIB] — Troubleshooting: `WARN HttpParser: Header is too large 8193>8192`
+- **Masalah:** Muncul `WARN HttpParser: Header is too large 8193>8192` saat mengakses Spark UI (`localhost:4040`).
+- **Penyebab:** Cookie `localhost` di browser (dari JupyterLab/aplikasi lokal lain) melebihi batas header 8 KB Jetty Spark UI.
+- **Solusi:** Buka `http://127.0.0.1:4040` atau gunakan **Incognito/Private Window** jika halaman gagal dimuat.
+
+## [2026-12-02 23:09 WIB] — Verifikasi Screenshot Spark UI (`127.0.0.1:4040/stages/`)
+- **Status:** Screenshot tab `Stages` Spark UI (`TidarMart application UI`) sudah valid dan sangat jelas menampilkan `Duration`, `Tasks: Succeeded/Total` (`1/1`, `2/2`), `Input` (`14.1 MiB`), serta `Shuffle Read`/`Shuffle Write` (`37.4 KiB`).
+- **Langkah Berikutnya:** Jalankan `spark.stop()`, lengkapi Markdown penutup Tahap 8, lalu susun Laporan PDF, Slide, dan Video Demo.
+
+## [2026-12-02 23:10 WIB] — Klarifikasi Keberhasilan Screenshot Spark UI
+- **Catatan:** Sebelumnya sempat muncul warning cookie `localhost` (`8193>8192`), namun setelah diakses via `127.0.0.1:4040/stages/`, seluruh metrik Stages/Tasks tampil lengkap tanpa kendala.
+
+## [2026-12-02 23:14 WIB] — Persiapan Rekaman Video Demo (`2505060070_Sholahuddin Ahmad_Demo.mp4`)
+- **Pertanyaan:** Bagaimana cara merekam video demo 3–5 menit dan mulai dari mana?
+- **Jawaban:** Disusun alur rekaman 3–5 menit: (1) Intro & cek HDFS (`jps`, `hdfs dfs -du -h`), (2) Tunjukkan notebook Tahap 1–5 sekilas, (3) Demo **live Tahap 6 (Streaming)** sebelum vs sesudah, (4) Demo **live Tahap 7–8 (`PipelineModel.load()` + skoring risiko stream)**, (5) Penutup `spark.stop()`.
