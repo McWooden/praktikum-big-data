@@ -29,6 +29,11 @@ Thumbs.db
 # Big Data / Datasets
 data/
 data_proyek/
+stream_staging/
+stream_anomali_out/
+stream_anomali_chk/
+stream_risk_out/
+stream_risk_chk/
 datasets/
 *.parquet
 *.csv.gz

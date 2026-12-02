@@ -259,3 +259,85 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 
 ## [2026-12-02 07:01 WIB] — Masuk Tahap 7: Machine Learning dengan MLlib
 - **Rencana Cell:** 3 cell utama: (1) Model 1 Klasifikasi Pembatalan (`LR` vs `RF` dgn `weightCol`), (2) Model 2 Regresi `lama_kirim_hari` (`LR` vs `RFRegressor`), (3) Eksperimen peningkatan + simpan & verifikasi `PipelineModel.load()` dari HDFS.
+
+## [2026-12-02 07:03 WIB] — Pertanyaan: Apakah Folder `stream_anomali_out` Perlu Di-upload?
+- **Pertanyaan:** Apakah `stream_anomali_out` / folder output streaming perlu di-upload?
+- **Jawaban:** **Tidak perlu** di-upload ke Google Drive maupun di-commit ke Git. Yang dikumpulkan hanya 5 berkas luaran PDF Bagian 9 (`Proyek.ipynb`, `Laporan.pdf`, `Slide.pdf`, `Demo.mp4`, `Info.txt`) + `generator_data_proyek.py`.
+
+## [2026-12-02 07:03 WIB] — Menghapus Folder Output Streaming dari GitHub & Menambah ke `.gitignore`
+- **Tindakan:** Menambahkan `stream_staging/`, `stream_anomali_out/`, `stream_anomali_chk/`, `stream_risk_out/`, `stream_risk_chk/` ke `.gitignore`.
+
+## [2026-12-02 07:04 WIB] — Penjelasan Istilah Git: `chore`
+- **Pertanyaan:** Apa arti `chore` pada pesan commit?
+- **Jawaban:** Dalam standar *Conventional Commits*, `chore:` menandakan pekerjaan pemeliharaan/kebersihan repositori (misal atur `.gitignore`, hapus file sementara), bukan fitur baru (`feat:`) atau perbaikan bug (`fix:`).
+
+## [2026-12-02 07:07 WIB] — Pemetaan `# TODO` Tahap 7 ke 3 Cell
+- **Pertanyaan:** Bagaimana hubungan alur `# TODO` di notebook dengan 3 cell Tahap 7?
+- **Jawaban:** `# TODO` di notebook adalah ringkasan 4 poinnya, sedangkan 3 cell adalah implementasi detailnya: `# TODO 1` -> Cell 1, `# TODO 2` -> Cell 2, dan `# TODO 3 & 4` -> Cell 3.
+
+## [2026-12-02 07:08 WIB] — Penandaan Komentar `# 1–4` pada Cell Tahap 7
+- **Permintaan:** Menandai setiap cell Tahap 7 sesuai komentar `# 1` s/d `# 4`.
+- **Status:** Diberikan label komentar per cell.
+
+## [2026-12-02 07:25 WIB] — Peringatan Java 11 `SizeEstimator$` (Harmless Warning)
+- **Pertanyaan:** Apa arti `WARNING: Illegal reflective access by org.apache.spark.util.SizeEstimator$`?
+- **Jawaban:** Peringatan bawaan Java 11 + Spark 3.5 saat Spark menaksir ukuran objek di memori. **Bukan error** dan aman diabaikan.
+
+## [2026-12-02 07:43 WIB] — Milestone Tahap 7 Selesai & Hasil Aktual MLlib
+- **Model 1 (Klasifikasi Pembatalan):**
+  - `LogisticRegression`: AUC `0.6113`, Accuracy `0.6000`, F1 `0.6381` (terbaik).
+  - `RandomForest (30, d=6)`: AUC `0.6079`, Accuracy `0.5757`, F1 `0.6173`.
+  - Eksperimen `RF (50, d=8 + FE)`: AUC naik ke `0.6084`, F1 naik ke `0.6262`.
+  - Verifikasi `PipelineModel.load()`: Selisih `0`.
+- **Model 2 (Regresi `lama_kirim_hari`):**
+  - `LinearRegression`: RMSE `0.6656` hari, R² `0.7346` (terbaik).
+  - `RFRegressor (30, d=6)`: RMSE `0.7097` hari, R² `0.6982`.
+
+## [2026-12-02 08:23 WIB] — Ringkasan Diskusi Mendalam (`/btw`): Mengapa *Accuracy* Menyesatkan & Cara Kerja `weightCol`
+- **Jumlah Interaksi:** 15× request & respon dalam sesi tanya-jawab terfokus.
+- **Alur Perjalanan Pemahaman (Bertahap dari Awal hingga Paham):**
+  1. **Kebingungan Awal (Istilah "Model Malas" & *Accuracy* 80%):**  
+     User sempat bingung maksud *"model malas menebak Selesai"* dan bagaimana *Accuracy* bisa 80% padahal gagal total: *"model malas itu apa, dan kenapa menebak selesai?"* serta *"kenapa dia bilang akurasinya terlihat tinggi 80%, padahal dia gagal total mendeteksi pesanan?"* — hingga akhirnya paham lewat analogi ujian 100 soal (80 `A`, 20 `B`) bahwa menjawab `A` semua adalah strategi matematika untuk memperkecil jumlah salah.
+  2. **Kesalahpahaman Peran Model 1 vs Model 2:**  
+     User sempat mengira Model 2 yang memakai `weightCol` dan menyesatkan: *"kayaknya keduanya sama, bedanya yang model 2 pakai weightcol"* dan *"jadi yang menyesatkan itu model 2?"* — lalu terklarifikasi bahwa **Model 1** (Klasifikasi Pembatalan) yang memakai `weightCol` dan *Accuracy*-nya menyesatkan, sedangkan **Model 2** (Regresi `lama_kirim_hari`) memprediksi angka hari pengiriman (diukur dengan RMSE & R²).
+  3. **Proses Belajar Iteratif & "Cheatsheet" Kunci Jawaban:**  
+     User mempertanyakan bagaimana model tahu dirinya salah di tiap iterasi (`1..20`) dan membelokkan jawabannya: *"kok dia tau kalo dia salah, dia lihat cheatsheet nya atau bagaimana, siapa yang memberi tahu dia salah?"* — lalu terjawab bahwa kolom `flag_batal` di data latih bertindak sebagai kunci jawaban selama `.fit()`, dan *gradient* mengarahkan pembaruan bobot (pada `LogisticRegression`) atau cabang `if-else` pohon keputusan (pada `RandomForest` dengan `numTrees` & `maxDepth`).
+  4. **Titik Balik & Intuisi Utama User:**  
+     User merumuskan sendiri intuisi yang sangat tajam: *"Model tidak se-effort belajar kelas Batal karena jumlah Selesai jauh lebih banyak."* Lalu memahami bahwa hukuman `weightCol="classWeight"` (`~2.5` untuk Batal, `~0.6` untuk Selesai) dipasang eksplisit di data latih agar kedua kelas mendapat prioritas seimbang (50:50) di setiap iterasi.
+
+## [2026-12-02 11:09 WIB] — Klarifikasi Perbandingan Model 1 & Model 2
+- **Pertanyaan:** Apakah Model 1 dan Model 2 berbeda tujuan, dan masing-masing membandingkan 2 algoritma?
+- **Jawaban:** **Betul!** Model 1 (Klasifikasi batal) membandingkan `LogisticRegression` vs `RandomForestClassifier`, sedangkan Model 2 (Regresi `lama_kirim_hari`) membandingkan `LinearRegression` vs `RandomForestRegressor`.
+
+## [2026-12-02 11:13 WIB] — Penyempurnaan Bahasa Sendiri: Perbandingan Model Tahap 7
+- **Catatan:** User menjelaskan perbandingan Model 1 & Model 2 dengan bahasa sendiri yang intuitif (`LogisticRegression` = satu rumus, `RandomForest` = `if-else` bercabang).
+
+## [2026-12-02 11:18 WIB] — Penjelasan Intuitif `LinearRegression` vs `RandomForestRegressor`
+- **Pertanyaan:** Apa perbedaan cara kerja `LinearRegression` vs `RandomForestRegressor`?
+- **Jawaban:** `LinearRegression` membuat **satu rumus garis lurus** yang langsung menghasilkan angka hari, sedangkan `RandomForestRegressor` memakai **kumpulan pohon `if-else` bercabang** lalu merata-ratakan tebakan angkanya.
+
+## [2026-12-02 11:25 WIB] — Klarifikasi `RandomForest` (Classifier vs Regressor) & `Logistic` vs `Linear`
+- **Pertanyaan:** Perbedaan `RandomForestClassifier` vs `RandomForestRegressor`, serta `LogisticRegression` vs `LinearRegression`.
+- **Jawaban:** Kedua `RandomForest` sama-sama membuat **kumpulan banyak pohon** (`numTrees`), bedanya `Classifier` menebak kategori (voting) dan `Regressor` menebak angka (rata-rata). `LinearRegression` menghasilkan angka bebas, sedangkan `LogisticRegression` membungkusnya dengan fungsi Sigmoid agar hasilnya berupa probabilitas `0–1`.
+
+## [2026-12-02 11:27 WIB] — Klarifikasi Nama `RandomForestClassifier`
+- **Catatan:** Nama kelas asli di Model 1 adalah `RandomForestClassifier`, hanya disingkat labelnya menjadi `"RandomForest (30, d=6)"` di tabel evaluasi.
+
+## [2026-12-02 11:35 WIB] — Finalisasi Catatan Perbandingan Model Tahap 7
+- **Tindakan:** Melengkapi kalimat perbandingan Model 1 & Model 2 beserta catatan `RandomForestClassifier` vs `RandomForestRegressor` dan `LogisticRegression` vs `LinearRegression`.
+
+## [2026-12-02 12:28 WIB] — Klarifikasi "Angka Bebas" pada `LinearRegression`
+- **Pertanyaan:** Apa maksud "angka bebas" pada `LinearRegression`?
+- **Jawaban:** Angka kontinu yang tidak dibatasi hanya `0–1` (bisa `1.5`, `3.2`, `10.8`, dst.), berbeda dengan `LogisticRegression` yang mengunci outputnya di rentang `0.0–1.0` (probabilitas).
+
+## [2026-12-02 12:55 WIB] — Diskusi: Relevansi Model 2 vs Memaksakan Model 3
+- **Pertanyaan:** Mengapa Model 2 lebih relevan, dan bagaimana jika memaksakan Model 3?
+- **Jawaban:** Model 2 (`lama_kirim_hari`) menyatu langsung dengan **VARIAN 0 (Pembatalan & Logistik)**. Jika memakai Model 3 (K-Means RFM), tetap sah secara aturan (2 dari 3 model), tetapi alur cerita bisnisnya jadi kurang fokus karena K-Means RFM lebih cocok untuk Varian 1 (nilai pelanggan).
+
+## [2026-12-02 13:00 WIB] — Penjelasan Singkat Fitur RFM
+- **Pertanyaan:** Apa isi fitur RFM pelanggan?
+- **Jawaban:** **R (Recency)** = jarak hari sejak transaksi terakhir, **F (Frequency)** = jumlah total transaksi, **M (Monetary)** = total nilai belanja.
+
+## [2026-12-02 13:03 WIB] — Milestone Tahap 7 Selesai -> Masuk Tahap 8 (Integrasi & Optimasi)
+- **Status:** Tahap 7 (MLlib Model 1 & Model 2 + simpan/load HDFS) selesai.
+- **Rencana Tahap 8:** (1) Integrasi `PipelineModel` Model 1 ke data stream + filter `risiko_batal >= 0.5`, (2) Studi sumber daya `shuffle.partitions = 4 vs 200` + screenshot Spark UI `http://localhost:4040` **sebelum `spark.stop()`**.
