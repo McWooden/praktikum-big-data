@@ -461,3 +461,214 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 
 ## [2026-12-03 09:18 WIB] — Memilih Opsi 1 (HTML + CSS di `proyek-akhir/draft/`)
 - **Tindakan:** Menyalin `laporan.html` dan `slide.html` ke `proyek-akhir/draft/` agar user bisa preview di browser dan memberi arahan desain.
+
+## [2026-12-03 09:28 WIB] — Arahan Desain Laporan (`laporan.html`): Banner, Font Outfit, & Folder `screenshots/`
+- **Arahan User:** Tambahkan banner di bagian atas `laporan.html` (dengan border-radius), ganti font ke **Outfit**, serta periksa dan manfaatkan seluruh bukti gambar di `proyek-akhir/screenshots/`.
+
+## [2026-12-03 09:30 WIB] — Update Laporan PDF (`banner-huddin.jpg`, Font Outfit, & Bukti Screenshots)
+- **Tindakan:** Memperbarui `proyek-akhir/draft/laporan.html` dengan banner `banner-huddin.jpg` (`border-radius: 14px`), Google Font **Outfit**, dan seluruh tangkapan layar bukti nyata dari `proyek-akhir/screenshots/` (Tahap 1–8), lalu render ulang `2505060070_Sholahuddin Ahmad_Laporan.pdf` (**8 halaman**).
+
+## [2026-12-03 09:33 WIB] — Ganti Kicker Atas Judul ke Tag Pill Ala Medium.com
+- **Tindakan:** Menghapus teks kicker di atas judul `laporan.html` dan menggantinya dengan tag pill ala Medium.com (`Big Data`, `Apache Spark`, `Hadoop HDFS`, `MongoDB`, `Structured Streaming`), lalu render ulang PDF.
+
+## [2026-12-03 09:34 WIB] — Penyesuaian Narasi Benchmark CSV vs Parquet (3× Pengulangan, 2–4× Lebih Cepat)
+- **Tindakan:** Memperbarui kalimat benchmark CSV vs Parquet di `laporan.html` menjadi *"diulang 3 kali, hasilnya konsisten 2–4× lebih cepat"*, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:36 WIB] — Menambahkan Outro, Referensi, & Source Code ke Laporan
+- **Tindakan:** Menambahkan bagian *Akhirnya Kita Sampai di Akhir Halaman*, Referensi (`Alifia Revan Prananda, S.Pd., M.Eng. (2026)`), dan Source Code (`github.com/McWooden/praktikum-big-data.git`) ke `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:40 WIB] — Cek Kelengkapan Format Laporan & Screenshot Spesifikasi Sistem
+- **Pertanyaan:** Apakah format laporan sudah sesuai PDF, tambahkan screenshot spesifikasi sistem yang baru ditambah, dan cek screenshot mana yang belum dipakai beserta alasannya.
+
+## [2026-12-03 09:41 WIB] — Memasang Ketiga Screenshot Benchmark CSV vs Parquet di Laporan
+- **Tindakan:** Memasang `3-csv-vs-parquet.png`, `3-csv-vs-parquet-ii.png`, dan `3-csv-vs-parquet-iii.png` ke `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:42 WIB] — Rapikan Layout: Ketiga Benchmark CSV vs Parquet di Kolom Kanan
+- **Tindakan:** Menumpuk ketiga gambar benchmark CSV vs Parquet di kolom kanan sejajar dengan `3-ringkasan-sebelum-vs-sesudah.png` di kolom kiri, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:44 WIB] — Membaca Gaya Bahasa Markdown di Notebook User
+- **Permintaan:** Membaca sel Markdown di `2505060070_Sholahuddin Ahmad_Proyek.ipynb` agar gaya bahasa laporan & slide selaras dengan suara asli user (lebih santai/informal ala blog Medium).
+
+## [2026-12-03 09:46 WIB] — Penulisan Ulang Laporan dengan Gaya Bahasa Asli User (Notebook)
+- **Tindakan:** Menulis ulang `laporan.html` mengikuti pola kalimat santai/informal dari sel Markdown notebook user (termasuk analogi *checkpoint*, MA saham, daftar isi/dict, voucher keterlambatan, serta angka aktual Tahap 8: `45.740` order berisiko dan `6,19s` vs `6,14s` dengan AQE), lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:47 WIB] — Tambah Link `halohuddin.vercel.app`, Perbandingan Arch vs Ubuntu, & Grafik `uv` vs Conda
+- **Tindakan:** Menambahkan link `https://halohuddin.vercel.app` di bawah banner, penjelasan perbedaan Arch Linux vs Ubuntu modul (`java-25` vs `java-11`, MongoDB Non-AVX, `sshd`), serta grafik perbandingan ukuran `uv` aktual (`760 MB` terukur pada `.venv`) vs estimasi Conda/Miniconda, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:48 WIB] — Ganti Aksen Warna ke Spring Green (`#00ff7f`)
+- **Tindakan:** Mengganti warna aksen hijau (`#16a34a`) pada border callout, link banner, dan bar `uv` di `laporan.html` menjadi **Spring Green** (`#00ff7f`), lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:50 WIB] — Tambah Usulan Penggunaan `uv` untuk Tahun Ajaran Berikutnya
+- **Tindakan:** Menambahkan catatan usulan penggunaan `uv` untuk praktikum Big Data tahun ajaran berikutnya di bawah grafik perbandingan `uv` vs Conda pada `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:50 WIB] — Tambah Perkiraan Kecepatan `uv` (~5–10× Lebih Cepat)
+- **Tindakan:** Menambahkan perkiraan kecepatan *dependency resolution* & instalasi `uv` (~5–10× lebih cepat dibanding Conda) pada callout usulan di `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:53 WIB] — Tambah Preview Arch Linux (Niri + Noctalia) & Catatan Perbandingan Ubuntu
+- **Tindakan:** Menambahkan screenshot preview Arch Linux dengan *tiling window manager* (**Niri + Noctalia**), tabel/ringkasan perbandingan Ubuntu vs Arch Linux, serta catatan ringan bahwa minusnya di Linux tidak bisa main Valorant karena anti-cheat **Riot Vanguard** (*kernel-level Windows*).
+
+## [2026-12-03 09:55 WIB] — Tambah Konteks Java 25 (Praktikum PBO & IntelliJ IDEA) di Troubleshooting Log
+- **Tindakan:** Menambahkan catatan FYI pada Troubleshooting Log #1 di `laporan.html` bahwa default Java 25 dipakai untuk praktikum PBO dengan IntelliJ IDEA, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:57 WIB] — Hapus Titik di Akhir Paragraf (`laporan.html`)
+- **Tindakan:** Menghapus titik di akhir setiap tag `<p>...</p>` pada `laporan.html` sesuai gaya penulisan user, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 09:58 WIB] — Hapus Duplikasi Callout & Tambah Progress Bar Visual di Laporan
+- **Tindakan:** Menghapus duplikasi blok usulan `uv` / `preview-arch-linux.png` dan menambahkan 4 kartu *progress bar* Spring Green (Metode Pembatalan, Indeks MongoDB, Metrik Model MLlib, dan Studi Sumber Daya Spark) agar angka mudah dibaca sekilas.
+
+## [2026-12-03 10:00 WIB] — Hapus Titik Akhir di Item List (`<li>`) Laporan
+- **Tindakan:** Menghapus titik di akhir setiap item `<li>...</li>` (Troubleshooting Log, Rekomendasi, Referensi) pada `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 10:03 WIB] — Tambah Detail Laptop ASUS X441M (Intel Celeron N4000) di Laporan
+- **Tindakan:** Menambahkan detail hardware **ASUS X441M (Intel Celeron N4000)** pada Bagian 1 `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 10:30 WIB] — Perbaikan Kalimat & Penjelasan Alur Arsitektur di Laporan
+- **Tindakan:** Mengganti *"cara lama pakai spreadsheet langsung menyerah"* menjadi *"kita sudah keberatan pakai spreadsheet lagi"* serta memperjelas alur 4 langkah arsitektur di Bagian 2 `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 10:35 WIB] — Tambah Perbandingan Estimasi Hemat RAM Ubuntu VM vs Arch Native
+- **Tindakan:** Menambahkan baris perbandingan estimasi RAM idle (~0,8–1,2 GB di Ubuntu VM vs ~0,4–0,6 GB di Arch + Niri native, hemat ~0,5–1 GB+) pada tabel perbandingan di `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 10:40 WIB] — Tambah Nama Dosen PBO (Pak Imam Adi Nata) di Troubleshooting Log
+- **Tindakan:** Menambahkan *"bersama Pak Imam Adi Nata"* pada Troubleshooting Log #1 di `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 10:41 WIB] — Hapus Angka Redundan Sebelum "Tahap ..." di Subjudul Laporan
+- **Tindakan:** Menghapus nomor bab redundan (`3. Tahap 1–2`, `5. Tahap 4`, dst.) pada `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 10:44 WIB] — Tambah Diagram Tren Omzet Bulanan (Tahap 4B) di Laporan
+- **Tindakan:** Menambahkan grafik batang SVG tren omzet bulanan (`2026-01` s/d `2026-06`) beserta persentase pertumbuhan MoM (`-9,47%` di Februari, `+10,43%` di Maret) pada Tahap 4 `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 10:47 WIB] — Tambah Chart Top 5 Kombinasi (Kota + COD) Tertinggi di Laporan
+- **Tindakan:** Menambahkan progress bar chart untuk Top 5 kombinasi `(kota, COD)` (`Kebumen 29,34%`, `Yogyakarta 28,75%`, `Solo 27,99%`, `Semarang 27,40%`, `Purworejo 26,70%`) di Tahap 4 `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 10:49 WIB] — Ubah Penjelasan Alur ETL Tahap 3 ke Bentuk List Berurutan
+- **Tindakan:** Mengubah paragraf penjelasan alur pembersihan data Tahap 3 di `laporan.html` menjadi `<ol>` 4 langkah, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 12:57 WIB] — Pisah Subjudul Latar Belakang/Spesifikasi & Tahap 1/Tahap 2
+- **Tindakan:** Memisahkan bagian *1. Latar Belakang* dan *2. Spesifikasi Mesin*, menomori ulang *3. Arsitektur & Bukti 5V*, serta memisahkan *Tahap 1* dan *Tahap 2* di `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:00 WIB] — Cek Syarat Isi Laporan di PDF Bagian 9
+- **Pertanyaan:** Apakah ada pertanyaan khusus terpisah untuk laporan di PDF soal?
+- **Jawaban:** Tidak ada pertanyaan khusus terpisah—PDF Bagian 9 hanya mewajibkan 8–12 halaman berisi latar belakang, arsitektur, ringkasan tiap tahap, tabel hasil utama (kualitas data, CSV vs Parquet, metrik model, studi sumber daya), pemetaan 5V, troubleshooting log, serta rekomendasi & rencana scaling. Semuanya sudah lengkap di `Laporan.pdf` (12 halaman).
+
+## [2026-12-03 13:05 WIB] — Gambar Ulang Diagram Arsitektur & Ubah Alur ke List
+- **Tindakan:** Mengubah paragraf alur arsitektur Bagian 3 menjadi list berurutan 4 langkah dan menggambar ulang diagram SVG arsitektur 3 baris agar jalur `Model Tersimpan (HDFS)` -> `Structured Streaming` -> `Keluaran Analitik` terlihat jelas tanpa panah ambigu, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:09 WIB] — Koreksi Pernyataan Java 25 di Bagian Spesifikasi Laporan
+- **Tindakan:** Menghapus pernyataan *"di Arch default Java-nya sudah Java 25"* di Bagian 2 `laporan.html` (diganti menjadi *"saya harus mengunci `JAVA_HOME` ke `java-11-openjdk`"*), lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:14 WIB] — Redesign Diagram Arsitektur: Filled Cards + Subtle Shadow + Palet Warna Konsisten
+- **Tindakan:** Mengubah kartu diagram arsitektur (dan bar merah chart 4B) di `laporan.html` dari border menjadi *solid filled background* + drop shadow halus dengan palet: Abu-abu (Input), `springgreen` (HDFS & Model), `royalblue` (Spark Engine), `tomato` (MongoDB & penurunan), dan `darkorange` (Analitik & Output), lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:16 WIB] — Klarifikasi Fokus Profil 360 vs Pembatalan (Varian 0)
+- **Pertanyaan:** Di arsitektur & 5V, apakah fokus kita Profil 360 atau Pembatalan sesuai Varian 0?
+- **Jawaban:** **Dua-duanya ada, tapi fokus bisnisnya tetap Pembatalan & Logistik (Varian 0).** Profil 360 adalah tugas wajib semua mahasiswa di Tahap 5 MongoDB (yang juga memuat `tingkat_pembatalan_persen`), sedangkan **Value** dan benang merah proyek Anda berpusat pada pembatalan & logistik.
+
+## [2026-12-03 13:18 WIB] — Penjelasan Detail Panah Diagram Arsitektur
+- **Pertanyaan:** Mengapa ada panah putus-putus `HDFS Raw` -> `MongoDB`, dan apakah `Structured Streaming` menebak memakai model yang sudah di-training?
+- **Jawaban:** Panah putus-putus `HDFS Raw` -> `MongoDB` menunjukkan `pelanggan.json` & `produk.json` dimuat langsung ke MongoDB (sedangkan Profil 360 dari `HDFS Curated`). Ya, `Structured Streaming` memuat ulang model yang sudah dilatih di batch lewat `PipelineModel.load()` dari HDFS untuk menebak `risiko_batal`.
+
+## [2026-12-03 13:22 WIB] — Tujuan Koleksi `pelanggan`, `produk`, & `profil_pelanggan` di Tahap 5
+- **Pertanyaan:** Tujuan memuat `pelanggan` & `produk` di Tahap 5, serta kapan `profil_pelanggan` (360) disimpan.
+- **Jawaban:** `pelanggan` & `produk` dimuat di Tahap 5 untuk membuktikan penyimpanan dokumen skema bervariasi + 5 operasi query NoSQL (`$exists`, `tags`, dll.). `profil_pelanggan` disimpan di Tahap 5 (batch 5.000 dokumen) untuk uji indeks `pelanggan_id` (`52 ms` -> `1 ms`) dan simulasi *lookup* API.
+
+## [2026-12-03 13:25 WIB] — Penjelasan Sederhana: Variety pada `produk.json` (Tahap 2)
+- **Pertanyaan:** Apa maksud *"atribut khusus hanya ada 100% di kategori tertentu, sedangkan array opsional tags muncul acak di ~30% produk"*?
+- **Jawaban:** Artinya tiap kategori produk punya kolom yang berbeda-beda (Buku punya `penerbit`, Elektronik punya `garansi_bulan` & `voltase`, Fashion punya `ukuran` & `bahan`, Makanan punya `kadaluarsa_hari`), dan label `tags` hanya muncul di ~30% produk. Keragaman struktur inilah bukti nyata **Variety**.
+
+## [2026-12-03 13:27 WIB] — Ubah Tahap 2 Laporan ke Bentuk List & Bahasa Sederhana
+- **Tindakan:** Mengubah paragraf Tahap 2 di `laporan.html` menjadi list 3 poin (`StructType`, Deteksi Outlier `qty`, dan Keragaman `produk.json` *"tidak semua produk punya kolom yang sama, makanya pakai JSON"*), lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:31 WIB] — Penjelasan Sederhana Rumus Kuantil + IQR (`Q3 + 1.5 × IQR = 12.0`)
+- **Pertanyaan:** Apa maksud rumus `Q3 + 1.5 × IQR = 12.0` dan bagaimana kita sadar ada `999`?
+- **Jawaban:** Dari 2 juta baris tidak mungkin dicek manual satu per satu. Karena `qty` normalnya `1–7` (`Q1=2`, `Q3=6`, `IQR=4`), rumus standar `Q3 + 1.5 × IQR` menghasilkan batas wajar `12.0`. Saat disaring `qty > 12.0`, otomatis tertangkap `1.063` transaksi ekstrem bernilai `999`.
+
+## [2026-12-03 13:33 WIB] — Tambah Penjelasan Dasar `qty 1–7` & `Q1/Q3/IQR` di Laporan Tahap 2
+- **Tindakan:** Menambahkan dasar angka (`qty` normal `1–7`, `Q1=2`, `Q3=6`, `IQR=4` -> batas `12.0`) pada poin Deteksi Outlier di `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:37 WIB] — Hapus Titik Akhir di Semua Caption Gambar (`laporan.html`)
+- **Tindakan:** Menghapus titik di akhir semua `<div class="caption">...</div>` pada `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:39 WIB] — Merapikan Alur Penjelasan -> Gambar di Tahap 4 Laporan
+- **Tindakan:** Memecah Tahap 4 di `laporan.html` menjadi 3 sub-bagian (*Analisis Inti 4A–4E*, *Varian 0: 4F*, *Varian 0: 4G & 4H*) agar setiap penjelasan langsung diikuti visualisasinya, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:45 WIB] — Konfirmasi Kelengkapan Bukti Tahap 4
+- **Pertanyaan:** Apakah di Tahap 4 ada yang belum difotokan atau memang hanya hal tertentu saja yang diminta?
+- **Jawaban:** Sudah lengkap. Di Tahap 4, soal hanya mewajibkan grafik untuk **4G** (`jarak_km`), sedangkan sisanya cukup diringkas di laporan (ditambah chart 4B, 4F, dan screenshot 4H yang sudah ada). Detail tabel lengkap `4A–4E` bisa langsung ditunjukkan di Notebook saat presentasi.
+
+## [2026-12-03 13:47 WIB] — Konfirmasi Chart Tren Omzet Bulanan (4B)
+- **Catatan:** Tren omzet bulanan tidak wajib di-screenshot di soal, namun chart 4B yang sudah terpasang di laporan menjadi nilai tambah visual.
+
+## [2026-12-03 13:49 WIB] — Penjelasan Fungsi `toLocalIterator()` (Tahap 5)
+- **Pertanyaan:** Apa fungsi `toLocalIterator()`?
+- **Jawaban:** Berbeda dengan `collect()` yang menarik seluruh 50.000 baris sekaligus ke RAM, `toLocalIterator()` mengalirkan data partisi demi partisi secara bertahap sehingga aman dipotong per 5.000 dokumen untuk `insert_many` ke MongoDB tanpa membebani RAM.
+
+## [2026-12-03 13:50 WIB] — Tambah Penjelasan `toLocalIterator()` di Tahap 5 Laporan
+- **Tindakan:** Menambahkan catatan *(biar masuknya bertahap, soalnya kalau langsung dimasukkan semua RAM saya jebol)* pada penjelasan `toLocalIterator()` di Tahap 5 `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:53 WIB] — Ubah Penjelasan Query 1 & 2 Tahap 6 ke List + Arti `complete + memory sink`
+- **Tindakan:** Mengubah paragraf Tahap 6 di `laporan.html` menjadi list 2 query beserta penjelasan `complete` (perbarui seluruh tabel ringkasan) + `memory` sink (simpan di RAM untuk `spark.sql()`), lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:54 WIB] — Tambah Catatan Mode `update` Tidak Bisa di-Query SQL Langsung
+- **Tindakan:** Menambahkan catatan *(soalnya kalau pakai mode `update` tidak bisa di-query langsung pakai SQL)* di Query 1 Tahap 6 `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:56 WIB] — Tambah Kesimpulan Pemisahan Data Utama & Anomali di Query 2 Tahap 6
+- **Tindakan:** Menambahkan *"jadi data aliran utama dan data anomalinya terpisah"* pada Query 2 Tahap 6 `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 13:58 WIB] — Penjelasan Keputusan Sampel Latih 25% & Test Set 20% (Tahap 7)
+- **Pertanyaan:** Maksud, kepentingan, dan asal keputusan *"Model dilatih dengan Pipeline pada sampel 25% (hemat RAM 1536m) dan diuji di 20% test set yang bersih"*?
+- **Jawaban:** Berasal dari aturan **PDF Bagian 4.3** (boleh memakai sampel untuk pelatihan, asal evaluasi akhir memakai pemisahan latih/uji bersih). Data dibagi 80% latih / 20% uji; dari 80% latih diambil sampel 25% (~400k baris) agar RAM `1536m` tidak jebol saat melatih Random Forest, sementara evaluasi tetap pada 20% test set bersih agar hasilnya jujur.
+
+## [2026-12-03 14:00 WIB] — Perjelas Kalimat Pembuka Tahap 7 di Laporan
+- **Tindakan:** Memperjelas alasan pembagian 80/20, sampel latih 25% (~400 ribu baris) untuk hemat RAM `1536m`, dan evaluasi pada 20% data uji bersih di Tahap 7 `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 14:03 WIB] — Pisah & Perjelas Paragraf Model 1 di Tahap 7 Laporan
+- **Tindakan:** Memisahkan penjelasan sampling 80/20 dan penjelasan Model 1 (buang `Dikembalikan` agar biner Selesai/Batal + alasan `weightCol` karena `Accuracy` menipu pada kelas tidak seimbang) di Tahap 7 `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 14:06 WIB] — Koreksi Frasa "Accuracy Saja Bisa Menyesatkan" di Tahap 7 Laporan
+- **Tindakan:** Mengubah *"bisa menipu"* menjadi *"bisa menyesatkan"* pada Tahap 7 `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 14:10 WIB] — Sesuaikan Penjelasan `Accuracy` & `weightCol` dengan Gaya User
+- **Tindakan:** Mengganti narasi *"model yang malas"* di Tahap 7 `laporan.html` dengan penjelasan asli user (proporsi 80% selesai membuat model lebih pintar menebak selesai, sehingga `weightCol` dipakai agar kelas batal dipelajari dengan usaha sebanding), lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 14:13 WIB] — Tambah Kalimat Penutup "Jadi..." pada Model 1 di `laporan.html`
+- **Tindakan:** Menambahkan *", jadi di setiap iterasi penyesuaian bobot dan rumusnya untuk menangkap kelas batal ikut diperkuat"* pada Model 1 di `laporan.html` (belum render PDF sesuai permintaan).
+
+## [2026-12-03 14:14 WIB] — Perjelas Alasan Memilih Model 2 dibanding Model 3 (RFM) di `laporan.html`
+- **Tindakan:** Menambahkan penjelasan *Recency, Frequency, Monetary* pada perbandingan Model 2 vs Model 3 di Tahap 7 `laporan.html` (belum render PDF).
+
+## [2026-12-03 14:17 WIB] — Pecah Kesimpulan Tahap 7 Menjadi List + Arti Metrik (`AUC`, `F1`, `RMSE`, `R²`)
+- **Tindakan:** Mengubah paragraf kesimpulan metrik Tahap 7 di `laporan.html` menjadi 4 poin list dengan penjelasan arti `AUC`, `F1`, `RMSE`, dan `R²` dalam bahasa sederhana (belum render PDF).
+
+## [2026-12-03 14:19 WIB] — Klarifikasi Asal Angka Eksperimen Peningkatan (`0.6084` / `0.6262`)
+- **Pertanyaan:** Dari mana asal `Eksperimen Peningkatan: ... menaikkan AUC RF menjadi 0.6084 dan F1 menjadi 0.6262`?
+- **Jawaban:** Berasal langsung dari **output Cell 3 Tahap 7** di notebook user (`Eksperimen RF (50, d=8 + FE) -> AUC: 0.6084 | F1: 0.6262`), yang merupakan tugas wajib 1 eksperimen peningkatan di Tahap 7 (menambah fitur `flag_cod` & `rasio_jarak_berat` + tuning `numTrees=50, maxDepth=8`).
+
+## [2026-12-03 14:22 WIB] — Tambah Penanda `(Cell 3 Tahap 7)` di Laporan
+- **Tindakan:** Menambahkan `(Cell 3 Tahap 7)` pada poin Eksperimen Peningkatan di `laporan.html`.
+
+## [2026-12-03 14:24 WIB] — Tambah Contoh Rumus `LinearRegression` & Cara Kerja `RandomForestRegressor`
+- **Tindakan:** Menambahkan contoh rumus `lama_kirim = a×jarak + b×berat + ...` dan penjelasan `RandomForestRegressor` (kumpulan pohon `if-else` yang merata-ratakan tebakan hari) pada Model 2 di `laporan.html`.
+
+## [2026-12-03 14:25 WIB] — Penjelasan Verifikasi `PipelineModel.load()` (0 Selisih)
+- **Pertanyaan:** Apa maksud *"Kedua model disimpan ke HDFS lalu dimuat kembali dengan `PipelineModel.load()`, hasilnya 0 selisih prediksi (identik 100%)"*?
+- **Jawaban:** Memastikan model yang disimpan ke HDFS tidak rusak/berubah saat dibuka lagi. Tebakan model sebelum disimpan dan sesudah dimuat ulang pada 100 data uji sama persis (`0` baris berbeda), sehingga aman dipakai langsung di Tahap 8 tanpa melatih ulang.
+
+## [2026-12-03 14:27 WIB] — Tambah Penjelasan `PipelineModel.load()` Tidak Rusak/Berubah di Laporan
+- **Tindakan:** Menambahkan *"artinya model yang sudah disimpan ke HDFS tidak rusak atau berubah dengan bukti hasilnya sama persis, sehingga bisa langsung dipakai di Tahap 8"* pada poin Verifikasi Simpan & Muat Ulang di `laporan.html`.
+
+## [2026-12-03 14:28 WIB] — Pisahkan Tahap 8 dengan Rekomendasi Bisnis & Rencana Scaling
+- **Tindakan:** Memisahkan `<h2>Rekomendasi Bisnis & Rencana Scaling 1.000×</h2>` menjadi bagian tersendiri dari `<h2>Tahap 8: Integrasi, Studi Sumber Daya, & Troubleshooting Log</h2>` di `laporan.html`.
+
+## [2026-12-03 14:33 WIB] — Penjelasan `RF + FE Tuning` vs `RF Baseline`
+- **Pertanyaan:** Apa arti `RF + FE Tuning` vs `RF Baseline` dan mengapa hasilnya mirip?
+- **Jawaban:** `RF Baseline` adalah Random Forest awal (`numTrees=30, maxDepth=6`), sedangkan `RF + FE Tuning` adalah eksperimen peningkatan (Cell 3 Tahap 7) dengan tambahan fitur `flag_cod` & `rasio_jarak_berat` + `numTrees=50, maxDepth=8`. Hasilnya mirip (`0.6079` -> `0.6084`) karena pola pembatalan di dataset memang bersifat linear (lebih cocok ke `LogisticRegression`).
+
+## [2026-12-03 14:36 WIB] — Penjelasan Tahap 8: Pesanan COD 7 Hari (`0.6615`) & AQE (`4 vs 200`)
+- **Pertanyaan:** Dari mana angka pesanan COD 7 hari (`0.6615`) dan apa arti kalimat `shuffle.partitions = 4 vs 200` dengan AQE?
+- **Jawaban:** Pesanan COD 7 hari (`ORD9163438`, Magelang, `risiko_batal = 0.6615`) berasal langsung dari baris teratas output Cell 1 Tahap 8 di notebook. Sedangkan waktu `4` (`6,19s`) vs `200` (`6,14s`) hampir sama karena `Adaptive Query Execution (AQE)` otomatis menggabungkan partisi kosong sehingga di Spark UI cukup berjalan `1/1` dan `2/2` task.
+
+## [2026-12-03 14:39 WIB] — Finalisasi Tahap 8 Laporan & Render `Laporan.pdf`
+- **Tindakan:** Memperjelas Tahap 8 (`Cell 1 Tahap 8`, `ORD9163438`, dan alasan AQE membuat 4 vs 200 partisi hampir sama) di `laporan.html`, lalu render ulang `Laporan.pdf`.
+
+## [2026-12-03 14:41 WIB] — Update `slide.html` & Render `Slide.pdf` Senada dengan Laporan
+- **Tindakan:** Memperbarui `proyek-akhir/draft/slide.html` dengan font **Outfit**, banner `banner-huddin.jpg`, palet warna (`springgreen`, `royalblue`, `tomato`, `darkorange`), progress bar, dan angka aktual terbaru, lalu render ke `2505060070_Sholahuddin Ahmad_Slide.pdf` (10 slide).

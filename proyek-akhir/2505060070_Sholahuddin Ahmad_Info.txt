@@ -3,3 +3,5 @@ Nama    : Sholahuddin Ahmad
 SEED    : 60070
 VARIAN  : 0 (Fokus Pembatalan dan Logistik)
 Repo    : https://github.com/McWooden/praktikum-big-data.git
+Folder  : https://github.com/McWooden/praktikum-big-data/tree/main/proyek-akhir
+Drive   : https://drive.google.com/drive/folders/1jVjJT48PghmQ8F9wkuU025x6BY8QSgfe?usp=drive_link
