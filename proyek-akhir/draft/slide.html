@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>TidarMart Data Platform — Slide Presentasi</title>
+<title>TidarMart Data Platform — 12 Slide Minimalis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,319 +13,541 @@
     margin: 0;
     font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: #242424;
-    background: #fff;
+    background: #ffffff;
   }
   .slide {
     width: 1280px;
     height: 720px;
-    padding: 46px 68px;
+    padding: 46px 68px 36px 68px;
     page-break-after: always;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    position: relative;
   }
   .slide:last-child { page-break-after: auto; }
   .pill {
     display: inline-block;
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #052e16;
-    background: springgreen;
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
   }
+  .bg-green { background: springgreen; color: #052e16; }
+  .bg-blue { background: royalblue; color: #ffffff; }
+  .bg-orange { background: darkorange; color: #ffffff; }
+  .bg-tomato { background: tomato; color: #ffffff; }
+  .bg-gray { background: #e2e8f0; color: #1e293b; }
+
   h1 {
     font-size: 46px;
-    line-height: 1.15;
+    line-height: 1.14;
     font-weight: 800;
-    margin: 0 0 14px 0;
-    color: #111;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px 0;
+    color: #111111;
   }
   h2 {
     font-size: 32px;
     line-height: 1.2;
     font-weight: 700;
-    margin: 0 0 18px 0;
-    color: #111;
-    border-bottom: 2px solid #f0f0f0;
+    margin: 0 0 20px 0;
+    color: #111111;
+    border-bottom: 2px solid #f1f5f9;
     padding-bottom: 10px;
   }
   p, li {
-    font-size: 19.5px;
-    line-height: 1.48;
-    color: #333;
+    font-size: 19px;
+    line-height: 1.5;
+    color: #333333;
+    margin: 0 0 10px 0;
   }
-  ul { margin: 0; padding-left: 24px; }
+  ul, ol { margin: 0; padding-left: 24px; }
   li { margin-bottom: 10px; }
-  .footer {
-    font-size: 13px;
-    color: #888;
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #eee;
-    padding-top: 10px;
+  code {
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 16.5px;
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 5px;
   }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+  .grid6040 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; align-items: start; }
+  .card {
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+  .why {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    border-left: 4px solid royalblue;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: #334155;
+  }
+  .why.green { border-left-color: #00c464; }
+  .why.orange { border-left-color: darkorange; }
+  .why.tomato { border-left-color: tomato; }
+  .why strong { color: #0f172a; }
+  .shot {
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    text-align: center;
+  }
+  .shot img {
+    max-width: 100%;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+  }
+  .cap { font-size: 14px; color: #64748b; margin-top: 8px; }
+  .big-num { font-size: 38px; font-weight: 800; color: #111111; margin: 4px 0; }
   table {
     width: 100%;
     border-collapse: collapse;
     font-size: 17px;
-    margin-top: 6px;
   }
   th, td {
-    padding: 10px 12px;
-    border-bottom: 1px solid #e5e5e5;
+    padding: 11px 14px;
+    border-bottom: 1px solid #e5e7eb;
     text-align: left;
   }
   th {
-    background: #fafafa;
+    background: #f8fafc;
     font-weight: 700;
-    border-top: 2px solid #ccc;
-    border-bottom: 2px solid #ccc;
+    color: #111111;
+    border-top: 2px solid #cbd5e1;
+    border-bottom: 2px solid #cbd5e1;
   }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-  .card {
-    background: #fafafa;
-    border-radius: 12px;
-    padding: 18px 22px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-  }
-  .big-num { font-size: 36px; font-weight: 800; color: #111; margin: 4px 0; }
-  code { background: #f2f2f2; padding: 2px 6px; border-radius: 4px; font-size: 17px; }
-  img { max-width: 100%; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 16px; }
-  .bar-label { width: 170px; font-weight: 600; flex-shrink: 0; }
-  .bar-track { flex: 1; height: 14px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 999px; background: #9ca3af; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 16px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label { width: 200px; font-weight: 600; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: #94a3b8; }
   .bar-fill.green { background: springgreen; }
-  .bar-val { width: 85px; text-align: right; font-weight: 700; flex-shrink: 0; }
+  .bar-fill.tomato { background: tomato; }
+  .bar-val { width: 95px; text-align: right; font-weight: 700; flex-shrink: 0; }
+  .footer {
+    font-size: 13.5px;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 10px;
+  }
 </style>
 </head>
 <body>
 
-<!-- Slide 1: Cover -->
+<!-- SLIDE 1: COVER -->
 <div class="slide">
   <div>
-    <div style="width: 100%; height: 210px; border-radius: 14px; overflow: hidden; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);">
-      <img src="banner-huddin.jpg" alt="HUDDIN Banner" style="width: 100%; height: 100%; object-fit: cover; border-radius: 0;">
+    <div style="width: 100%; height: 225px; border-radius: 16px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 10px 26px rgba(0,0,0,0.12);">
+      <img src="banner-huddin.jpg" alt="HUDDIN Banner" style="width: 100%; height: 100%; object-fit: cover;">
     </div>
-    <div class="pill">Proyek Akhir Praktikum Big Data</div>
+    <div class="pill bg-green">Proyek Akhir Praktikum Big Data</div>
     <h1>TidarMart Data Platform</h1>
-    <p style="font-size: 22px; color: #555; margin: 0;">Analitik Big Data End-to-End pada Resource Terbatas (1,5 GB Driver Memory)</p>
+    <p style="font-size: 22px; color: #475569;">Analitik Big Data End-to-End pada Resource Terbatas (<code>1536m</code> Driver Memory)</p>
   </div>
-  <div>
-    <p style="font-size: 20px; margin: 0;"><strong>Sholahuddin Ahmad</strong> &nbsp;|&nbsp; NPM <code>2505060070</code> &nbsp;|&nbsp; Seed <code>60070</code> &nbsp;|&nbsp; <strong>Varian 0 (Pembatalan &amp; Logistik)</strong></p>
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <p style="font-size: 20px; margin: 0;"><strong>Sholahuddin Ahmad</strong> &nbsp;&bull;&nbsp; NPM <code>2505060070</code> &nbsp;&bull;&nbsp; Seed <code>60070</code> &nbsp;&bull;&nbsp; <strong>Varian 0 (Pembatalan &amp; Logistik)</strong></p>
   </div>
-  <div class="footer"><span>halohuddin.vercel.app</span><span>Slide 1 / 10</span></div>
+  <div class="footer"><span>halohuddin.vercel.app</span><span>Slide 1 / 12</span></div>
 </div>
 
-<!-- Slide 2: Masalah & Spesifikasi -->
+<!-- SLIDE 2: MASALAH & LINGKUNGAN -->
 <div class="slide">
   <div>
-    <div class="pill">01 &mdash; Latar Belakang &amp; Mesin</div>
-    <h2>Masalah TidarMart &amp; Lingkungan Kerja</h2>
-    <div class="grid2" style="margin-top: 12px;">
+    <div class="pill bg-gray">01 &mdash; Latar Belakang &amp; Mesin</div>
+    <h2>Masalah TidarMart &amp; Setup Arch Linux + <code>uv</code></h2>
+    <div class="grid2">
       <div>
-        <ul>
-          <li><strong>&gt;2 Juta Baris Transaksi:</strong> Sudah keberatan pakai spreadsheet lagi</li>
-          <li><strong>Data Kotor:</strong> Duplikat <code>order_id</code>, <code>NaN</code>, harga negatif, outlier <code>999</code>, dan 24 variasi kota</li>
-          <li><strong>Tanpa Peringatan Dini:</strong> Belum ada sistem deteksi pesanan berisiko batal</li>
-        </ul>
+        <div class="card" style="margin-bottom: 18px;">
+          <ul style="font-size: 18px;">
+            <li><strong>&gt;2 Juta Baris Log:</strong> Sudah keberatan pakai spreadsheet lagi</li>
+            <li><strong>Data Kotor &amp; Duplikat:</strong> Angka laporan sering tidak konsisten</li>
+            <li><strong>Tanpa Peringatan Dini:</strong> Belum ada deteksi pesanan berisiko batal</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p style="font-size: 17.5px; margin-bottom: 8px;"><strong>ASUS X441M (Intel Celeron N4000)</strong> &mdash; Arch/CachyOS + <strong>Niri &amp; Noctalia</strong></p>
+          <div class="bar-row"><span class="bar-label">Anaconda (Est.)</span><div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div><span class="bar-val">~3.500 MB</span></div>
+          <div class="bar-row"><span class="bar-label">Miniconda (Est.)</span><div class="bar-track"><div class="bar-fill" style="width: 34%;"></div></div><span class="bar-val">~1.200 MB</span></div>
+          <div class="bar-row"><span class="bar-label">uv (.venv aktual)</span><div class="bar-track"><div class="bar-fill green" style="width: 22%;"></div></div><span class="bar-val">760 MB</span></div>
+        </div>
       </div>
-      <div class="card">
-        <div class="pill" style="background: royalblue; color: #fff;">ASUS X441M (Celeron N4000)</div>
-        <p style="font-size: 18px; margin: 8px 0;"><strong>Arch/CachyOS + Niri &amp; Noctalia</strong> (hemat ~0,5–1 GB+ RAM dibanding Ubuntu VM)</p>
-        <p style="font-size: 18px; margin: 0;"><strong><code>uv</code> (.venv 760 MB)</strong> + Spark <code>local[2]</code>, <code>1536m</code>, <code>shuffle.partitions=4</code>, <code>AQE=true</code></p>
+      <div class="shot">
+        <img src="../screenshots/preview-arch-linux.png" alt="Preview Arch Linux" style="max-height: 360px;">
+        <div class="cap">Hemat ~0,5–1 GB+ RAM dibanding Ubuntu VM + <code>uv</code> ~5–10&times; lebih cepat</div>
       </div>
     </div>
   </div>
-  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 2 / 10</span></div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 2 / 12</span></div>
 </div>
 
-<!-- Slide 3: Arsitektur & 5V -->
+<!-- SLIDE 3: ARSITEKTUR PIPELINE -->
 <div class="slide">
   <div>
-    <div class="pill">02 &mdash; Arsitektur &amp; 5V</div>
-    <h2>Pemetaan 5V Big Data</h2>
-    <table>
-      <thead><tr><th>5V</th><th>Wujud di Proyek</th><th>Bukti Konkret</th></tr></thead>
+    <div class="pill bg-blue">02 &mdash; Arsitektur Sistem</div>
+    <h2>Arsitektur Pipeline End-to-End</h2>
+    <div style="text-align: center; margin-top: 18px;">
+      <svg width="1080" height="410" viewBox="0 0 680 255" xmlns="http://www.w3.org/2000/svg" style="font-family: Outfit, sans-serif; font-size: 9.5px;">
+        <defs>
+          <filter id="cardShadow" x="-10%" y="-15%" width="125%" height="135%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.12"/>
+          </filter>
+          <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#475569"/></marker>
+          <marker id="arr-green" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#00a854"/></marker>
+          <marker id="arr-tomato" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="tomato"/></marker>
+        </defs>
+        <rect x="8" y="16" width="102" height="50" rx="10" fill="#e2e8f0" filter="url(#cardShadow)"/>
+        <text x="59" y="37" text-anchor="middle" font-weight="700" fill="#1e293b">Sumber Data</text>
+        <text x="59" y="52" text-anchor="middle" fill="#475569">CSV 2M + JSONL</text>
+        <line x1="110" y1="41" x2="128" y2="41" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+        <rect x="130" y="16" width="104" height="50" rx="10" fill="springgreen" filter="url(#cardShadow)"/>
+        <text x="182" y="37" text-anchor="middle" font-weight="700" fill="#052e16">HDFS Raw</text>
+        <text x="182" y="52" text-anchor="middle" fill="#064e3b">/tidarmart/raw/*</text>
+        <line x1="234" y1="41" x2="254" y2="41" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+        <rect x="256" y="16" width="110" height="50" rx="10" fill="royalblue" filter="url(#cardShadow)"/>
+        <text x="311" y="37" text-anchor="middle" font-weight="700" fill="#ffffff">Spark Batch ETL</text>
+        <text x="311" y="52" text-anchor="middle" fill="#e0e7ff">Veracity &amp; Parquet</text>
+        <line x1="366" y1="41" x2="386" y2="41" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+        <rect x="388" y="16" width="110" height="50" rx="10" fill="springgreen" filter="url(#cardShadow)"/>
+        <text x="443" y="37" text-anchor="middle" font-weight="700" fill="#052e16">HDFS Curated</text>
+        <text x="443" y="52" text-anchor="middle" fill="#064e3b">Parquet (bulan)</text>
+        <line x1="498" y1="41" x2="518" y2="41" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+        <rect x="520" y="16" width="150" height="50" rx="10" fill="darkorange" filter="url(#cardShadow)"/>
+        <text x="595" y="37" text-anchor="middle" font-weight="700" fill="#ffffff">Spark Analitik &amp; MLlib</text>
+        <text x="595" y="52" text-anchor="middle" fill="#fff7ed">Batch A–H + Train Model</text>
+
+        <path d="M 182 66 L 182 117 L 254 117" fill="none" stroke="tomato" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-tomato)"/>
+        <path d="M 443 66 L 443 117 L 398 117" fill="none" stroke="tomato" stroke-width="1.6" marker-end="url(#arr-tomato)"/>
+
+        <rect x="256" y="92" width="140" height="50" rx="10" fill="tomato" filter="url(#cardShadow)"/>
+        <text x="326" y="113" text-anchor="middle" font-weight="700" fill="#ffffff">MongoDB (tidarmart)</text>
+        <text x="326" y="128" text-anchor="middle" fill="#fff1f2">Pelanggan, Produk, 360</text>
+
+        <line x1="595" y1="66" x2="595" y2="90" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="520" y="92" width="150" height="50" rx="10" fill="springgreen" filter="url(#cardShadow)"/>
+        <text x="595" y="113" text-anchor="middle" font-weight="700" fill="#052e16">Model Tersimpan (HDFS)</text>
+        <text x="595" y="128" text-anchor="middle" fill="#064e3b">/tidarmart/models/*</text>
+
+        <rect x="8" y="178" width="140" height="50" rx="10" fill="#e2e8f0" filter="url(#cardShadow)"/>
+        <text x="78" y="199" text-anchor="middle" font-weight="700" fill="#1e293b">Stream Input</text>
+        <text x="78" y="214" text-anchor="middle" fill="#475569">20 Micro-batch CSV</text>
+        <line x1="148" y1="203" x2="196" y2="203" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+        <rect x="198" y="178" width="182" height="50" rx="10" fill="royalblue" filter="url(#cardShadow)"/>
+        <text x="289" y="199" text-anchor="middle" font-weight="700" fill="#ffffff">Spark Structured Streaming</text>
+        <text x="289" y="214" text-anchor="middle" fill="#e0e7ff">Window + Anomali P99.9 + Skor</text>
+
+        <path d="M 520 128 L 460 128 L 460 194 L 382 194" fill="none" stroke="#00a854" stroke-width="1.7" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+        <text x="466" y="164" text-anchor="start" fill="#00a854" font-weight="700" font-size="8.5px">PipelineModel.load()</text>
+
+        <line x1="380" y1="208" x2="518" y2="208" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+        <rect x="520" y="178" width="150" height="50" rx="10" fill="darkorange" filter="url(#cardShadow)"/>
+        <text x="595" y="199" text-anchor="middle" font-weight="700" fill="#ffffff">Keluaran Analitik</text>
+        <text x="595" y="214" text-anchor="middle" fill="#fff7ed">Grafik, Anomali, &amp; Risk Alert</text>
+      </svg>
+    </div>
+    <p style="font-size: 16px; color: #64748b; text-align: center;">Abu-abu: Input &bull; SpringGreen: HDFS &amp; Model &bull; RoyalBlue: Spark Engine &bull; Tomato: MongoDB &bull; DarkOrange: Analitik &amp; Output</p>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 3 / 12</span></div>
+</div>
+
+<!-- SLIDE 4: BUKTI 5V -->
+<div class="slide">
+  <div>
+    <div class="pill bg-green">03 &mdash; Karakteristik 5V Big Data</div>
+    <h2>Pemetaan 5V ke Bukti Konkret</h2>
+    <table style="margin-top: 16px;">
+      <thead><tr><th>Karakteristik</th><th>Wujud di Proyek</th><th>Bukti Aktual</th></tr></thead>
       <tbody>
-        <tr><td><strong>Volume</strong></td><td>2.010.000 baris CSV mentah di HDFS</td><td><code>raw</code> 193,9 MB + <code>stream_input</code> 9,4 MB (26 blok, HEALTHY)</td></tr>
-        <tr><td><strong>Velocity</strong></td><td>20 micro-batch (100.000 baris) Streaming</td><td>Solo (06:00) 242 &rarr; 536 pesanan; anomali P99.9 26 &rarr; 48</td></tr>
+        <tr><td><strong>Volume</strong></td><td>2.010.000 baris transaksi mentah di HDFS</td><td><code>raw</code> 193,9 MB + <code>stream_input</code> 9,4 MB (26 blok, HEALTHY)</td></tr>
+        <tr><td><strong>Velocity</strong></td><td>20 micro-batch (100.000 baris) Streaming</td><td>Solo (06:00) naik 242 &rarr; 536 pesanan; anomali P99.9 26 &rarr; 48</td></tr>
         <tr><td><strong>Variety</strong></td><td>CSV + JSONL Pelanggan + JSONL Produk</td><td><code>StructType</code> eksplisit, atribut kategori + array <code>tags</code>, MongoDB</td></tr>
-        <tr><td><strong>Veracity</strong></td><td>Duplikat, null, harga &le;0, outlier <code>999</code></td><td>2.010.000 baris &rarr; <strong>1.984.917 baris bersih</strong></td></tr>
-        <tr><td><strong>Value</strong></td><td>Varian 0 + MLlib + Real-Time Scoring</td><td>COD 27,18% batal, LR AUC 0.6113, 45.740 order berisiko</td></tr>
+        <tr><td><strong>Veracity</strong></td><td>Duplikat, null, harga &le;0, outlier <code>999</code>, kota acak</td><td>2.010.000 baris dibersihkan menjadi <strong>1.984.917 baris</strong></td></tr>
+        <tr><td><strong>Value</strong></td><td>Varian 0 + MLlib + Real-Time Risk Scoring</td><td>COD 27,18% batal, LR AUC 0.6113, 45.740 order berisiko</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 3 / 10</span></div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 4 / 12</span></div>
 </div>
 
-<!-- Slide 4: Veracity & Parquet -->
+<!-- SLIDE 5: TAHAP 1-2 HDFS & VARIETY -->
 <div class="slide">
   <div>
-    <div class="pill">03 &mdash; Tahap 1–3: HDFS, Veracity, &amp; Parquet</div>
-    <h2>Pembersihan Data &amp; Komparasi Parquet</h2>
-    <div class="grid2">
+    <div class="pill bg-green">04 &mdash; Tahap 1 &amp; 2: HDFS + Variety</div>
+    <h2>Ingesti HDFS &amp; Keragaman <code>produk.json</code></h2>
+    <div class="grid6040">
       <div>
-        <img src="../screenshots/3-ringkasan-sebelum-vs-sesudah.png" alt="Sebelum vs Sesudah" style="max-height: 330px;">
-        <p style="font-size: 16px; color: #555; margin-top: 8px;">Disimpan ke Parquet <code>partitionBy("bulan")</code> (6 folder bulan)</p>
-      </div>
-      <div>
-        <div class="card" style="margin-bottom: 16px;">
-          <div class="pill" style="background: darkorange; color: #fff;">Benchmark 3&times; Uji</div>
-          <div class="big-num">2–4&times; Lebih Cepat</div>
-          <p style="font-size: 17px; margin: 0;">CSV: <code>5,69s / 8,15s / 5,04s</code> vs Parquet: <code>3,67s / 2,02s / 1,78s</code></p>
+        <div class="shot" style="margin-bottom: 14px;">
+          <img src="../screenshots/1-bukti-volume.png" alt="HDFS fsck" style="max-height: 315px;">
+          <div class="cap"><code>hdfs fsck</code>: HEALTHY, 26 blok, <code>replication = 1</code> (pseudo-distributed)</div>
         </div>
-        <img src="../screenshots/3-csv-vs-parquet-iii.png" alt="CSV vs Parquet" style="max-height: 150px;">
-      </div>
-    </div>
-  </div>
-  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 4 / 10</span></div>
-</div>
-
-<!-- Slide 5: Analitik Batch & Varian 0 -->
-<div class="slide">
-  <div>
-    <div class="pill">04 &mdash; Tahap 4: Analitik Batch &amp; Varian 0</div>
-    <h2>Temuan Pembatalan &amp; Logistik</h2>
-    <div class="grid2">
-      <div>
-        <div class="card" style="margin-bottom: 16px;">
-          <div class="bar-row"><span class="bar-label">COD (Tertinggi)</span><div class="bar-track"><div class="bar-fill green" style="width: 90%;"></div></div><span class="bar-val">27,18%</span></div>
-          <div class="bar-row"><span class="bar-label">Kartu Kredit</span><div class="bar-track"><div class="bar-fill" style="width: 60%;"></div></div><span class="bar-val">17,96%</span></div>
-          <div class="bar-row"><span class="bar-label">Transfer Bank</span><div class="bar-track"><div class="bar-fill" style="width: 59%;"></div></div><span class="bar-val">17,88%</span></div>
-          <div class="bar-row"><span class="bar-label">E-Wallet</span><div class="bar-track"><div class="bar-fill" style="width: 59%;"></div></div><span class="bar-val">17,83%</span></div>
+        <div class="why green">
+          <strong>Pertimbangan Tahap 1 &amp; 2:</strong> Pisah <code>raw</code> vs <code>curated</code> agar <em>re-run</em> ETL aman &bull; <code>replication=1</code> karena 1-node (klaster produksi pakai <code>3</code>) &bull; <code>StructType</code> hindari scan 2&times; <code>inferSchema</code>
         </div>
-        <ul style="font-size: 18px;">
-          <li><strong>Kombinasi Tertinggi (4F):</strong> Kebumen + COD (<strong>29,34%</strong>)</li>
-          <li><strong>Top 3 Merugi (4H):</strong> Kebumen (Rp 63,95 M), Yogyakarta (Rp 61,63 M), Solo (Rp 60,86 M)</li>
-        </ul>
-      </div>
-      <div>
-        <img src="../screenshots/4-grafik.png" alt="Grafik 4G" style="max-height: 330px;">
-        <p style="font-size: 15px; color: #666; margin-top: 6px;">Grafik 4G: Makin jauh jarak kirim, makin tinggi pembatalan</p>
-      </div>
-    </div>
-  </div>
-  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 5 / 10</span></div>
-</div>
-
-<!-- Slide 6: MongoDB -->
-<div class="slide">
-  <div>
-    <div class="pill" style="background: tomato; color: #fff;">05 &mdash; Tahap 5: NoSQL MongoDB</div>
-    <h2>Dokumen Fleksibel &amp; Indeks B-Tree</h2>
-    <div class="grid2">
-      <div class="card">
-        <p style="font-size: 18px;"><strong>Mengapa MongoDB?</strong> <code>produk.json</code> punya atribut berbeda tiap kategori sehingga bebas kolom <code>NULL</code> mubazir</p>
-        <p style="font-size: 18px; margin-bottom: 0;"><strong>Profil 360:</strong> Dialirkan lewat <code>toLocalIterator()</code> dan disimpan batch per 5.000 dokumen agar RAM aman</p>
       </div>
       <div>
         <div class="card" style="margin-bottom: 14px;">
+          <ul style="font-size: 16.5px;">
+            <li><strong><code>raw</code> vs <code>curated</code>:</strong> <code>raw</code> tetap asli jadi <em>checkpoint</em></li>
+            <li><strong><code>StructType</code> eksplisit:</strong> Tipe 100% pasti sejak baca awal</li>
+            <li><strong>Outlier <code>qty</code> (IQR):</strong> Normal 1–7 (<code>Q1=2, Q3=6</code>) &rarr; batas <code>12.0</code> tangkap <code>1.063</code> baris <code>999</code> tanpa cek manual</li>
+          </ul>
+        </div>
+        <div class="shot">
+          <img src="../screenshots/2-variasi-atribut-produk.png" alt="Variasi Produk" style="max-height: 155px;">
+          <div class="cap">Tidak semua produk punya kolom sama (<code>tags</code> ~30%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 5 / 12</span></div>
+</div>
+
+<!-- SLIDE 6: TAHAP 3 ETL & PARQUET -->
+<div class="slide">
+  <div>
+    <div class="pill bg-blue">05 &mdash; Tahap 3: ETL &amp; Parquet</div>
+    <h2>Pembersihan Data &amp; Benchmark CSV vs Parquet</h2>
+    <div class="grid2">
+      <div>
+        <div class="shot" style="margin-bottom: 14px;">
+          <img src="../screenshots/3-ringkasan-sebelum-vs-sesudah.png" alt="Sebelum vs Sesudah" style="max-height: 295px;">
+          <div class="cap">Urutan: buang <code>NaN</code>/negatif/outlier dulu &rarr; <code>dropDuplicates</code> &rarr; <code>initcap</code></div>
+        </div>
+        <div class="why">
+          <strong>Pertimbangan Pembersihan &amp; Parquet:</strong> Buang <code>NaN</code>, harga &le;0, dan <code>999</code> <strong>sebelum</strong> deduplikasi agar baris rusak tidak menyingkirkan baris valid &bull; Tolak imputasi agar harga asli terjaga &bull; <code>partitionBy("bulan")</code> pangkas <em>full scan</em> CSV
+        </div>
+      </div>
+      <div>
+        <div class="card" style="padding: 14px 18px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span class="pill bg-orange" style="margin: 0;">3&times; Pengulangan Uji (Anti Cold-Cache)</span>
+            <strong style="font-size: 16px; color: #0f172a;">2–4&times; Lebih Cepat</strong>
+          </div>
+          <div class="shot" style="padding: 8px; margin-bottom: 10px; background: #ffffff;">
+            <img src="../screenshots/3-csv-vs-parquet.png" alt="Uji 1 CSV vs Parquet" style="max-height: 76px;">
+            <div class="cap" style="margin-top: 4px;">Uji ke-1: CSV <code>5,69s</code> vs Parquet <code>3,67s</code></div>
+          </div>
+          <div class="shot" style="padding: 8px; margin-bottom: 10px; background: #ffffff;">
+            <img src="../screenshots/3-csv-vs-parquet-ii.png" alt="Uji 2 CSV vs Parquet" style="max-height: 76px;">
+            <div class="cap" style="margin-top: 4px;">Uji ke-2: CSV <code>8,15s</code> vs Parquet <code>2,02s</code></div>
+          </div>
+          <div class="shot" style="padding: 8px; background: #ffffff;">
+            <img src="../screenshots/3-csv-vs-parquet-iii.png" alt="Uji 3 CSV vs Parquet" style="max-height: 76px;">
+            <div class="cap" style="margin-top: 4px;">Uji ke-3: CSV <code>5,04s</code> vs Parquet <code>1,78s</code></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 6 / 12</span></div>
+</div>
+
+<!-- SLIDE 7: TAHAP 4A-4E ANALITIK BATCH -->
+<div class="slide">
+  <div>
+    <div class="pill bg-orange">06 &mdash; Tahap 4A–4E: Analitik Batch</div>
+    <h2>Broadcast Join, Tren Bulanan, &amp; Spark SQL</h2>
+    <div class="card" style="margin-bottom: 14px; padding: 14px 18px;">
+      <svg width="1020" height="195" viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" style="font-family: Outfit, sans-serif; font-size: 10px; display: block; margin: 0 auto;">
+        <line x1="30" y1="115" x2="615" y2="115" stroke="#e5e7eb" stroke-width="1"/>
+        <rect x="50" y="34" width="52" height="81" rx="5" fill="#9ca3af"/><text x="76" y="27" text-anchor="middle" font-weight="700" fill="#222">383,5M</text><text x="76" y="132" text-anchor="middle" fill="#555">2026-01</text><text x="76" y="144" text-anchor="middle" fill="#888" font-size="9">baseline</text>
+        <rect x="145" y="54" width="52" height="61" rx="5" fill="tomato"/><text x="171" y="47" text-anchor="middle" font-weight="700" fill="tomato">347,1M</text><text x="171" y="132" text-anchor="middle" fill="#555">2026-02</text><text x="171" y="144" text-anchor="middle" fill="tomato" font-weight="700" font-size="9">-9,47%</text>
+        <rect x="240" y="34" width="52" height="81" rx="5" fill="springgreen"/><text x="266" y="27" text-anchor="middle" font-weight="700" fill="#00a854">383,3M</text><text x="266" y="132" text-anchor="middle" fill="#555">2026-03</text><text x="266" y="144" text-anchor="middle" fill="#00a854" font-weight="700" font-size="9">+10,43%</text>
+        <rect x="335" y="41" width="52" height="74" rx="5" fill="#9ca3af"/><text x="361" y="34" text-anchor="middle" font-weight="700" fill="#222">371,1M</text><text x="361" y="132" text-anchor="middle" fill="#555">2026-04</text><text x="361" y="144" text-anchor="middle" fill="#666" font-size="9">-3,18%</text>
+        <rect x="430" y="34" width="52" height="81" rx="5" fill="springgreen"/><text x="456" y="27" text-anchor="middle" font-weight="700" fill="#00a854">382,9M</text><text x="456" y="132" text-anchor="middle" fill="#555">2026-05</text><text x="456" y="144" text-anchor="middle" fill="#00a854" font-weight="700" font-size="9">+3,17%</text>
+        <rect x="525" y="40" width="52" height="75" rx="5" fill="#9ca3af"/><text x="551" y="33" text-anchor="middle" font-weight="700" fill="#222">372,5M</text><text x="551" y="132" text-anchor="middle" fill="#555">2026-06</text><text x="551" y="144" text-anchor="middle" fill="#666" font-size="9">-2,72%</text>
+      </svg>
+    </div>
+    <div class="grid2">
+      <div class="card" style="padding: 14px 18px;">
+        <p style="font-size: 16px; margin: 0 0 6px 0;"><strong>Temuan 4A–4E:</strong> Kesehatan &amp; Fashion dominan; Top-5 produk tiap kota beda; Feb turun <strong>-9,47%</strong> (hari lebih sedikit)</p>
+        <p style="font-size: 16px; margin: 0;"><strong>Spark SQL vs DataFrame:</strong> <strong>0 selisih baris</strong> &amp; <em>Physical Plan</em> identik</p>
+      </div>
+      <div class="why orange">
+        <strong>Pertimbangan Analitik Batch:</strong> Pakai <code>F.broadcast()</code> karena tabel dimensi kecil (cegah <em>shuffle</em> 2 juta baris) &bull; Pakai <em>7-day MA</em> agar lonjakan sesaat tidak dikira tren &bull; Bukti <em>Physical Plan</em> identik bebaskan tim pilih SQL/DataFrame
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 7 / 12</span></div>
+</div>
+
+<!-- SLIDE 8: TAHAP 4F-4H VARIAN 0 -->
+<div class="slide">
+  <div>
+    <div class="pill bg-tomato">07 &mdash; Tahap 4F–4H: Fokus Varian 0</div>
+    <h2>COD &amp; Jarak Jauh Memicu Pembatalan</h2>
+    <div class="grid2">
+      <div>
+        <div class="card" style="margin-bottom: 12px; padding: 14px 18px;">
+          <div class="bar-row"><span class="bar-label">COD (Tertinggi)</span><div class="bar-track"><div class="bar-fill green" style="width: 90%;"></div></div><span class="bar-val">27,18%</span></div>
+          <div class="bar-row"><span class="bar-label">Kartu Kredit</span><div class="bar-track"><div class="bar-fill" style="width: 60%;"></div></div><span class="bar-val">17,96%</span></div>
+          <div class="bar-row"><span class="bar-label">Transfer / E-Wallet</span><div class="bar-track"><div class="bar-fill" style="width: 59%;"></div></div><span class="bar-val">~17,85%</span></div>
+        </div>
+        <div class="card" style="margin-bottom: 12px; padding: 14px 18px;">
+          <div class="bar-row"><span class="bar-label">Kebumen + COD</span><div class="bar-track"><div class="bar-fill tomato" style="width: 98%;"></div></div><span class="bar-val">29,34%</span></div>
+          <div class="bar-row"><span class="bar-label">Yogyakarta + COD</span><div class="bar-track"><div class="bar-fill tomato" style="width: 96%;"></div></div><span class="bar-val">28,75%</span></div>
+          <div class="bar-row"><span class="bar-label">Solo + COD</span><div class="bar-track"><div class="bar-fill tomato" style="width: 93%;"></div></div><span class="bar-val">27,99%</span></div>
+        </div>
+        <div class="why tomato">
+          <strong>Pertimbangan Varian 0:</strong> Pakai <code>bucket_jarak</code> agar jarak kontinu terbaca jadi keputusan rute &bull; Gabungkan rasio <code>% batal</code> + nominal <code>Rp rugi</code> supaya prioritas kota tidak bias volume kecil
+        </div>
+      </div>
+      <div>
+        <div class="shot" style="margin-bottom: 12px;">
+          <img src="../screenshots/4-grafik.png" alt="Grafik 4G" style="max-height: 205px;">
+        </div>
+        <div class="shot">
+          <img src="../screenshots/4-top-three-merugi.png" alt="Top 3 Merugi" style="max-height: 145px;">
+          <div class="cap">Top 3 Rugi: Kebumen (Rp 63,95 M), Yogyakarta (Rp 61,63 M), Solo (Rp 60,86 M)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 8 / 12</span></div>
+</div>
+
+<!-- SLIDE 9: TAHAP 5 MONGODB -->
+<div class="slide">
+  <div>
+    <div class="pill bg-tomato">08 &mdash; Tahap 5: NoSQL MongoDB</div>
+    <h2>Dokumen Produk, Profil 360, &amp; Indeks B-Tree</h2>
+    <div class="grid2">
+      <div>
+        <div class="card" style="margin-bottom: 12px; padding: 14px 18px;">
+          <ul style="font-size: 16px;">
+            <li><strong>Skema Fleksibel:</strong> Atribut produk beda-beda, bebas kolom <code>NULL</code> SQL</li>
+            <li><strong><code>toLocalIterator()</code>:</strong> Masuk per 5.000 dokumen agar RAM driver aman</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-bottom: 12px; padding: 14px 18px;">
           <div class="bar-row"><span class="bar-label">COLLSCAN (Tanpa)</span><div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div><span class="bar-val">52 ms</span></div>
           <div class="bar-row"><span class="bar-label">IXSCAN (Indeks)</span><div class="bar-track"><div class="bar-fill green" style="width: 4%;"></div></div><span class="bar-val">1 ms (52&times;)</span></div>
         </div>
-        <img src="../screenshots/5-explain-index-dan-tidak.png" alt="Explain MongoDB" style="max-height: 150px;">
+        <div class="why tomato">
+          <strong>Pertimbangan NoSQL:</strong> Tidak memaksa <code>produk.json</code> ke SQL yang boros <code>NULL</code> &bull; Pisah peran Parquet (analitik jutaan baris) vs MongoDB (lookup 1 profil <code>1 ms</code>) &bull; Matikan daemon (-400 MB) sebelum Tahap 7
+        </div>
+      </div>
+      <div>
+        <div class="shot" style="margin-bottom: 12px;">
+          <img src="../screenshots/5-explain-index-dan-tidak.png" alt="Explain MongoDB" style="max-height: 85px;">
+        </div>
+        <div class="shot">
+          <img src="../screenshots/MongoDB.png" alt="MongoDB Service" style="max-height: 260px;">
+          <div class="cap">MongoDB Non-AVX <code>v4.4.29</code> (~204 MB RAM)</div>
+        </div>
       </div>
     </div>
   </div>
-  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 6 / 10</span></div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 9 / 12</span></div>
 </div>
 
-<!-- Slide 7: Structured Streaming -->
+<!-- SLIDE 10: TAHAP 6 STREAMING -->
 <div class="slide">
   <div>
-    <div class="pill" style="background: royalblue; color: #fff;">06 &mdash; Tahap 6: Structured Streaming</div>
-    <h2>Agregasi Window &amp; Deteksi Anomali P99.9</h2>
+    <div class="pill bg-blue">09 &mdash; Tahap 6: Structured Streaming</div>
+    <h2>Window Agregasi &amp; Anomali P99.9 (Sebelum vs Sesudah)</h2>
     <div class="grid2">
-      <div>
-        <ul>
-          <li><strong>Query 1 (Window 1 Jam/Kota):</strong> <code>complete</code> + <code>memory</code> sink (pola Pertemuan 10) untuk query langsung via <code>spark.sql()</code></li>
-          <li><strong>Query 2 (Anomali P99.9):</strong> <code>append</code> ke Parquet sink terpisah agar data utama dan anomali terpisah</li>
-        </ul>
+      <div class="shot">
+        <img src="../screenshots/6-sebelum-stream.png" alt="Sebelum Stream" style="max-height: 245px;">
+        <div class="cap">Setelah <code>stream_01..10</code>: Solo 242 pesanan | Anomali: <strong>26</strong></div>
       </div>
-      <div>
-        <table>
-          <thead><tr><th>Metrik</th><th>Batch 1 (01–10)</th><th>Batch 2 (11–20)</th></tr></thead>
-          <tbody>
-            <tr><td>Solo (06:00–07:00)</td><td>242 pesanan</td><td><strong>536 pesanan</strong></td></tr>
-            <tr><td>Omzet Solo (06:00)</td><td>Rp 2,07 M</td><td><strong>Rp 2,42 M</strong></td></tr>
-            <tr><td>Anomali (&gt; P99.9)</td><td>26 baris</td><td><strong>48 baris</strong></td></tr>
-          </tbody>
-        </table>
+      <div class="shot">
+        <img src="../screenshots/6-sesudah-stream.png" alt="Sesudah Stream" style="max-height: 245px;">
+        <div class="cap">Setelah <code>stream_11..20</code>: Solo 536 pesanan | Anomali: <strong>48</strong></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top: 12px;">
+      <div class="card" style="padding: 14px 18px;">
+        <p style="font-size: 15.5px; margin: 0 0 6px 0;"><strong>Query 1 (<code>complete</code> + <code>memory</code>):</strong> Agregasi window 1 jam per kota</p>
+        <p style="font-size: 15.5px; margin: 0;"><strong>Query 2 (<code>append</code> + Parquet):</strong> Pisahkan transaksi termahal (<code>&gt; P99.9</code>)</p>
+      </div>
+      <div class="why">
+        <strong>Pertimbangan Streaming:</strong> Pakai <code>stream_staging/</code> lokal agar latensi demo konsisten &bull; Pilih <code>complete+memory</code> supaya bisa langsung <code>spark.sql()</code> (mode <code>update</code> tidak mendukung) &bull; Anomali pakai <code>append</code> tanpa hitung ulang data lama
       </div>
     </div>
   </div>
-  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 7 / 10</span></div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 10 / 12</span></div>
 </div>
 
-<!-- Slide 8: MLlib -->
+<!-- SLIDE 11: TAHAP 7 MLLIB -->
 <div class="slide">
   <div>
-    <div class="pill" style="background: darkorange; color: #fff;">07 &mdash; Tahap 7: Machine Learning (MLlib)</div>
+    <div class="pill bg-orange">10 &mdash; Tahap 7: Machine Learning (MLlib)</div>
     <h2>Klasifikasi Batal &amp; Regresi Lama Kirim</h2>
-    <div class="card" style="margin-bottom: 16px;">
-      <div class="bar-row"><span class="bar-label">M1: LogisticRegression (AUC)</span><div class="bar-track"><div class="bar-fill green" style="width: 61.1%;"></div></div><span class="bar-val">0.6113</span></div>
-      <div class="bar-row"><span class="bar-label">M1: RF + FE Tuning (AUC)</span><div class="bar-track"><div class="bar-fill" style="width: 60.8%;"></div></div><span class="bar-val">0.6084</span></div>
-      <div class="bar-row"><span class="bar-label">M1: RF Baseline (AUC)</span><div class="bar-track"><div class="bar-fill" style="width: 60.8%;"></div></div><span class="bar-val">0.6079</span></div>
-      <div class="bar-row"><span class="bar-label">M2: LinearRegression (R&sup2;)</span><div class="bar-track"><div class="bar-fill green" style="width: 73.5%;"></div></div><span class="bar-val">0.7346</span></div>
-      <div class="bar-row"><span class="bar-label">M2: RFRegressor (R&sup2;)</span><div class="bar-track"><div class="bar-fill" style="width: 69.8%;"></div></div><span class="bar-val">0.6982</span></div>
-    </div>
-    <p style="font-size: 18px; margin: 0;">Memakai sampel latih 25% + <code>weightCol</code> dan diuji di 20% test set bersih. Verifikasi <code>PipelineModel.load()</code> menghasilkan <strong>0 selisih prediksi</strong></p>
-  </div>
-  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 8 / 10</span></div>
-</div>
-
-<!-- Slide 9: Integrasi & Spark UI -->
-<div class="slide">
-  <div>
-    <div class="pill" style="background: royalblue; color: #fff;">08 &mdash; Tahap 8: Integrasi &amp; Spark UI</div>
-    <h2>Skoring Stream &amp; Studi Partisi</h2>
     <div class="grid2">
       <div>
-        <ul>
-          <li><strong>Skoring Real-Time:</strong> Terdeteksi <strong>45.740 pesanan berisiko tinggi</strong> (<code>risiko_batal &ge; 0.5</code>), tertinggi <code>ORD9163438</code> (Magelang, COD, 7 hari, <code>0.6615</code>)</li>
-          <li><strong><code>shuffle.partitions = 4 vs 200</code>:</strong> Waktu hampir sama (<strong>6,19s vs 6,14s</strong>) karena AQE otomatis meringkas shuffle (<code>37,4 KiB</code>) jadi <code>1/1</code> &amp; <code>2/2</code> task</li>
-        </ul>
+        <div class="card" style="margin-bottom: 12px; padding: 14px 18px;">
+          <div class="bar-row"><span class="bar-label">M1: LogisticRegression</span><div class="bar-track"><div class="bar-fill green" style="width: 61.1%;"></div></div><span class="bar-val">AUC 0.6113</span></div>
+          <div class="bar-row"><span class="bar-label">M1: RF + FE Tuning</span><div class="bar-track"><div class="bar-fill" style="width: 60.8%;"></div></div><span class="bar-val">AUC 0.6084</span></div>
+          <div class="bar-row"><span class="bar-label">M1: RF Baseline</span><div class="bar-track"><div class="bar-fill" style="width: 60.8%;"></div></div><span class="bar-val">AUC 0.6079</span></div>
+          <div class="bar-row"><span class="bar-label">M2: LinearRegression</span><div class="bar-track"><div class="bar-fill green" style="width: 73.5%;"></div></div><span class="bar-val">R&sup2; 0.7346</span></div>
+          <div class="bar-row"><span class="bar-label">M2: RFRegressor</span><div class="bar-track"><div class="bar-fill" style="width: 69.8%;"></div></div><span class="bar-val">R&sup2; 0.6982</span></div>
+        </div>
+        <div class="why orange">
+          <strong>Pertimbangan MLlib:</strong> Hapus <code>Dikembalikan</code> (~3%) fokus biner &bull; Tambah <code>weightCol</code> atasi timpang 80:20 &bull; Latih sampel 25% (hemat RAM) tapi uji 20% bersih &bull; Pilih Model 2 (bukan RFM M3) agar sinkron logistik Varian 0
+        </div>
       </div>
       <div>
-        <img src="../screenshots/8-localhost-4040-stages.png" alt="Spark UI" style="max-height: 360px;">
+        <div class="shot" style="margin-bottom: 12px;">
+          <img src="../screenshots/7-model-1.png" alt="Model 1" style="max-height: 205px;">
+        </div>
+        <div class="shot">
+          <img src="../screenshots/7-model-2.png" alt="Model 2" style="max-height: 98px;">
+          <div class="cap"><code>PipelineModel.load()</code> = <strong>0 selisih</strong> (bukti model siap pakai Tahap 8)</div>
+        </div>
       </div>
     </div>
   </div>
-  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 9 / 10</span></div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 11 / 12</span></div>
 </div>
 
-<!-- Slide 10: Rekomendasi & Scaling -->
+<!-- SLIDE 12: TAHAP 8 & REKOMENDASI -->
 <div class="slide">
   <div>
-    <div class="pill">09 &mdash; Penutup</div>
-    <h2>Rekomendasi Bisnis &amp; Rencana Scaling 1.000&times;</h2>
+    <div class="pill bg-blue">11 &mdash; Tahap 8, Rekomendasi, &amp; Scaling</div>
+    <h2>Skoring Stream, Spark UI <code>4040</code>, &amp; Aksi Bisnis</h2>
     <div class="grid2">
       <div>
-        <h3 style="font-size: 21px; margin-top: 0;">3 Rekomendasi Bisnis</h3>
-        <ul>
-          <li><strong>Verifikasi &amp; Skor Kredit COD:</strong> Batasi/verifikasi COD di Kebumen (29,34%), Yogyakarta (28,75%), &amp; Solo (27,99%)</li>
-          <li><strong>Hub Transit &amp; Voucher:</strong> Kurir khusus rute &gt;120 km + voucher keterlambatan</li>
-          <li><strong>Alert CS Real-Time:</strong> Konfirmasi pesanan dengan <code>risiko_batal &ge; 0.5</code></li>
-        </ul>
+        <div class="card" style="margin-bottom: 10px; padding: 14px 18px;">
+          <p style="font-size: 15.5px; margin: 0 0 6px 0;"><strong>Skoring Real-Time:</strong> <strong>45.740 order berisiko tinggi</strong> (<code>&ge; 0.5</code>), puncak <code>ORD9163438</code> (Magelang, COD, 7 hari, <code>0.6615</code>)</p>
+          <p style="font-size: 15.5px; margin: 0;"><strong>Partisi 4 vs 200:</strong> <code>6,19s</code> vs <code>6,14s</code> (AQE ringkas shuffle <code>37,4 KiB</code> jadi <code>1/1</code> &amp; <code>2/2</code> task)</p>
+        </div>
+        <div class="card" style="margin-bottom: 10px; padding: 14px 18px;">
+          <ul style="font-size: 15.5px;">
+            <li><strong>Skor Kredit &amp; Verifikasi COD:</strong> Kebumen (29,34%), Yogya (28,75%), Solo (27,99%)</li>
+            <li><strong>Hub Transit + Voucher:</strong> Tekan lama kirim rute &gt;120 km</li>
+            <li><strong>Scaling 1.000&times;:</strong> S3 + Delta Lake, YARN/K8s, Kafka, MongoDB Sharded</li>
+          </ul>
+        </div>
+        <div class="why">
+          <strong>Pertimbangan Tahap 8:</strong> Tetap kunci <code>shuffle.partitions = 4</code> walau AQE samakan waktu dengan <code>200</code>, demi jaga batas RAM driver <code>1536m</code>
+        </div>
       </div>
-      <div class="card">
-        <div class="pill" style="background: darkorange; color: #fff;">Scaling 1.000&times; (~2 Miliar Baris)</div>
-        <ul style="font-size: 18px; margin-top: 8px;">
-          <li><strong>Storage:</strong> HDFS Multi-Node / S3 + Delta Lake</li>
-          <li><strong>Compute:</strong> Spark on YARN / Kubernetes</li>
-          <li><strong>Streaming:</strong> Apache Kafka</li>
-          <li><strong>NoSQL:</strong> MongoDB Sharded Cluster + Replica Set</li>
-        </ul>
+      <div class="shot">
+        <img src="../screenshots/8-localhost-4040-stages.png" alt="Spark UI 4040" style="max-height: 360px;">
+        <div class="cap">Spark UI (<code>127.0.0.1:4040/stages/</code>)</div>
       </div>
     </div>
   </div>
-  <div class="footer"><span>Terima Kasih &mdash; Sholahuddin Ahmad (2505060070) | I use Arch btw 😎🤙</span><span>Slide 10 / 10</span></div>
+  <div class="footer"><span>Terima Kasih &mdash; Sholahuddin Ahmad (2505060070) | I use Arch btw 😎🤙</span><span>Slide 12 / 12</span></div>
 </div>
 
 </body>

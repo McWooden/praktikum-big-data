@@ -672,3 +672,15 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 
 ## [2026-12-03 14:41 WIB] — Update `slide.html` & Render `Slide.pdf` Senada dengan Laporan
 - **Tindakan:** Memperbarui `proyek-akhir/draft/slide.html` dengan font **Outfit**, banner `banner-huddin.jpg`, palet warna (`springgreen`, `royalblue`, `tomato`, `darkorange`), progress bar, dan angka aktual terbaru, lalu render ke `2505060070_Sholahuddin Ahmad_Slide.pdf` (10 slide).
+
+## [2026-12-03 14:49 WIB] — Diskusi Perbaikan Desain Slide (12 Slide Minimalis + Cek Marketplace Skill)
+- **Pertanyaan:** Adakah skill membuat PPT minimalis, dan bagaimana menampung seluruh gambar/konten `laporan.html` dalam batas 12 slide tanpa terasa sempit/susah dibaca?
+- **Tindakan:** Mengecek Agent Marketplace untuk skill/plugin presentasi dan merancang ulang pembagian **12 slide penuh** (saat ini baru 10 slide) dengan prinsip *1 insight + visual besar* per slide.
+
+## [2026-12-03 14:57 WIB] — Rombak `slide.html` (12 Slide Minimalis) + Cek Plugin `gslides`
+- **Tindakan:** Merombak `proyek-akhir/draft/slide.html` menjadi tepat **12 slide minimalis** senada `laporan.html` (font `Outfit`, `banner-huddin.jpg`, aksen `springgreen`, `royalblue`, `tomato`, `darkorange`, progress bar, diagram arsitektur, dan seluruh screenshot inti proyek), lalu render ulang ke `2505060070_Sholahuddin Ahmad_Slide.pdf` (`12` halaman, `960 x 540 pts`, verifikasi visual semua 12 halaman).
+- **Kendala Google Slides (`gslides`):** Akun `halohuddin@gmail.com` sudah terhubung di plugin `gslides`, namun eksekusi CLI (`gslides-999922155`) gagal `Illegal instruction (core dumped)` (`SIGILL` di `x_cgo_getstackbound+34: vxorps %xmm0,%xmm0,%xmm0`) karena prosesor `Intel Celeron N4000` tidak mendukung instruksi AVX.
+
+## [2026-12-03 15:06 WIB] — Fokus Slide Benchmark (3 Foto) & Tambah Blok `Pertimbangan` di Semua Tahap
+- **Permintaan User:** Tampilkan ketiga foto benchmark CSV vs Parquet (bukan memperbesar teks `"2–4× Lebih Cepat"`), serta tambahkan poin-poin **Pertimbangan** di tahap pembersihan dan seluruh tahap lain sebagai pemantik tanya dosen/asprak (untuk nanti dipindah ke `laporan.html`).
+- **Tindakan:** Mengganti panel kanan Slide 6 dengan ketiga screenshot uji (`3-csv-vs-parquet.png`, `3-csv-vs-parquet-ii.png`, `3-csv-vs-parquet-iii.png`), menambahkan blok **Pertimbangan** (dengan aksen `springgreen`, `royalblue`, `darkorange`, `tomato`) di Slide 5–12 (Tahap 1–8), lalu render ulang dan verifikasi visual `2505060070_Sholahuddin Ahmad_Slide.pdf` (`12` halaman, `3.221.688 bytes`).
