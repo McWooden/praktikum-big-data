@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>TidarMart Data Platform — Laporan Proyek Akhir Big Data</title>
+<style>
+  @page {
+    size: A4;
+    margin: 25mm 24mm 25mm 24mm;
+  }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #242424;
+    line-height: 1.75;
+    font-size: 11pt;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  h1, h2, h3, .meta, table, .callout, .caption {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  h1 {
+    font-size: 24pt;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    color: #111;
+  }
+  .subtitle {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12pt;
+    color: #6b6b6b;
+    margin-bottom: 18px;
+  }
+  .meta {
+    font-size: 9pt;
+    color: #6b6b6b;
+    border-top: 1px solid #e6e6e6;
+    border-bottom: 1px solid #e6e6e6;
+    padding: 10px 0;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 14.5pt;
+    font-weight: 700;
+    margin-top: 26px;
+    margin-bottom: 10px;
+    color: #111;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 4px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11.5pt;
+    font-weight: 700;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    color: #222;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 11px 0; text-align: left; }
+  ul, ol { margin: 0 0 12px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  code {
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 9pt;
+    background: #f4f4f4;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 18px 0;
+    font-size: 9pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border-bottom: 1px solid #e5e5e5;
+    padding: 7px 8px;
+    text-align: left;
+  }
+  th {
+    background: #fafafa;
+    font-weight: 700;
+    color: #111;
+    border-top: 1px solid #d9d9d9;
+    border-bottom: 1px solid #d9d9d9;
+  }
+  .callout {
+    border-left: 3px solid #1a8917;
+    background: #f9fbf9;
+    padding: 10px 14px;
+    margin: 14px 0;
+    font-size: 9.5pt;
+    color: #2d2d2d;
+    page-break-inside: avoid;
+  }
+  .img-box {
+    margin: 14px 0 18px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .img-box img {
+    max-width: 100%;
+    border: 1px solid #e6e6e6;
+    border-radius: 4px;
+  }
+  .caption {
+    font-size: 8.5pt;
+    color: #6b6b6b;
+    margin-top: 5px;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>TidarMart Data Platform: Analitik Big Data End-to-End pada Resource Terbatas</h1>
+<div class="subtitle">Laporan Proyek Akhir Praktikum Big Data — Program Studi Teknologi Informasi, Universitas Tidar</div>
+<div class="meta">
+  <strong>Penulis:</strong> Sholahuddin Ahmad &nbsp;|&nbsp;
+  <strong>NPM:</strong> 2505060070 &nbsp;|&nbsp;
+  <strong>Seed:</strong> 60070 &nbsp;|&nbsp;
+  <strong>Varian Bisnis:</strong> 0 (Pembatalan &amp; Logistik)
+</div>
+
+<h2>1. Latar Belakang &amp; Tujuan</h2>
+<p>TidarMart adalah platform e-commerce regional yang melayani delapan kota di Jawa Tengah dan DIY (Magelang, Yogyakarta, Semarang, Solo, Purworejo, Kebumen, Temanggung, dan Wonosobo). Pertumbuhan transaksi hingga lebih dari dua juta baris log pesanan menimbulkan tiga kendala utama: (1) spreadsheet manual tidak lagi sanggup membuka data, (2) angka laporan tidak konsisten akibat data kotor dan duplikat, serta (3) belum adanya sistem peringatan dini untuk pesanan yang berisiko dibatalkan.</p>
+<p>Proyek ini membangun prototipe platform analitik <em>end-to-end</em> pada mesin dengan anggaran memori driver terbatas (<code>spark.driver.memory = 1536m</code>, <code>local[2]</code>, <code>shuffle.partitions = 4</code>). Alur mencakup ingesti terdistribusi di HDFS, <em>profiling</em> kualitas data, ETL kolumnar ke Parquet, analitik batch (DataFrame API, Window Function, Spark SQL), penyimpanan NoSQL MongoDB, pemrosesan <em>real-time</em> dengan Structured Streaming, serta pemodelan prediktif MLlib yang diintegrasikan kembali ke aliran data.</p>
+
+<h2>2. Arsitektur Sistem &amp; Pemetaan 5V Big Data</h2>
+<p>Seluruh komponen dihubungkan dalam satu <em>pipeline</em> terpadu: data mentah dipisahkan dari data bersih di HDFS, dimensi semi-terstruktur dikelola di MongoDB, dan model prediktif dari batch dipakai ulang pada <em>streaming</em>.</p>
+
+<div class="img-box">
+  <svg width="680" height="195" viewBox="0 0 680 195" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, sans-serif; font-size: 10px;">
+    <rect x="8" y="20" width="110" height="52" rx="6" fill="#f7f7f7" stroke="#bbb"/>
+    <text x="63" y="42" text-anchor="middle" font-weight="bold">Sumber Data</text>
+    <text x="63" y="57" text-anchor="middle" fill="#555">CSV 2M + JSONL</text>
+
+    <line x1="118" y1="46" x2="148" y2="46" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="148" y="20" width="115" height="52" rx="6" fill="#eef6ee" stroke="#1a8917"/>
+    <text x="205" y="42" text-anchor="middle" font-weight="bold">HDFS Raw</text>
+    <text x="205" y="57" text-anchor="middle" fill="#555">/tidarmart/raw/*</text>
+
+    <line x1="263" y1="46" x2="293" y2="46" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="293" y="20" width="120" height="52" rx="6" fill="#eef4fb" stroke="#2563eb"/>
+    <text x="353" y="42" text-anchor="middle" font-weight="bold">Spark Batch ETL</text>
+    <text x="353" y="57" text-anchor="middle" fill="#555">Veracity &amp; Parquet</text>
+
+    <line x1="413" y1="46" x2="443" y2="46" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="443" y="20" width="110" height="52" rx="6" fill="#eef6ee" stroke="#1a8917"/>
+    <text x="498" y="42" text-anchor="middle" font-weight="bold">HDFS Curated</text>
+    <text x="498" y="57" text-anchor="middle" fill="#555">Parquet (bulan)</text>
+
+    <line x1="553" y1="46" x2="583" y2="46" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="583" y="20" width="90" height="52" rx="6" fill="#fdf4ea" stroke="#d97706"/>
+    <text x="628" y="42" text-anchor="middle" font-weight="bold">Analitik &amp; ML</text>
+    <text x="628" y="57" text-anchor="middle" fill="#555">A-H + MLlib</text>
+
+    <line x1="498" y1="72" x2="498" y2="115" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="428" y="115" width="140" height="52" rx="6" fill="#f3f0ff" stroke="#7c3aed"/>
+    <text x="498" y="137" text-anchor="middle" font-weight="bold">MongoDB (tidarmart)</text>
+    <text x="498" y="152" text-anchor="middle" fill="#555">Pelanggan, Produk, 360</text>
+
+    <rect x="148" y="115" width="120" height="52" rx="6" fill="#f7f7f7" stroke="#bbb"/>
+    <text x="208" y="137" text-anchor="middle" font-weight="bold">Stream Input</text>
+    <text x="208" y="152" text-anchor="middle" fill="#555">20 Micro-batch CSV</text>
+
+    <line x1="268" y1="141" x2="298" y2="141" stroke="#444" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="298" y="115" width="115" height="52" rx="6" fill="#eef4fb" stroke="#2563eb"/>
+    <text x="355" y="137" text-anchor="middle" font-weight="bold">Structured Stream</text>
+    <text x="355" y="152" text-anchor="middle" fill="#555">Window + Risk Score</text>
+
+    <line x1="628" y1="72" x2="628" y2="141" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <line x1="628" y1="141" x2="575" y2="141" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+    <defs>
+      <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7,3 z" fill="#444"/>
+      </marker>
+    </defs>
+  </svg>
+  <div class="caption">Gambar 1. Arsitektur end-to-end TidarMart Data Platform.</div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Karakteristik</th><th>Wujud di Proyek</th><th>Bukti Konkret</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Volume</strong></td><td>2.010.000 baris transaksi mentah di 4 berkas CSV di HDFS</td><td><code>hdfs dfs -du -h</code>, <code>hdfs fsck</code>, kompresi CSV vs Parquet</td></tr>
+    <tr><td><strong>Velocity</strong></td><td>20 micro-batch transaksi baru (100.000 baris) pada Structured Streaming</td><td>Agregasi window 1 jam bertambah (Solo 242 → 536) &amp; anomali P99.9 (26 → 48)</td></tr>
+    <tr><td><strong>Variety</strong></td><td>CSV terstruktur, JSON Lines pelanggan, JSON produk bervariasi &amp; array <code>tags</code></td><td>Skema eksplisit <code>StructType</code>, analisis atribut per kategori, koleksi MongoDB</td></tr>
+    <tr><td><strong>Veracity</strong></td><td>Duplikat, nilai kosong, harga negatif, outlier <code>qty=999</code>, inkonsistensi kota</td><td>Tabel profil Sebelum vs Sesudah pembersihan (~1,985 juta baris bersih)</td></tr>
+    <tr><td><strong>Value</strong></td><td>Analisis Varian 0 (logistik &amp; batal) + Model MLlib + skoring stream</td><td>Rekomendasi berbasis angka (COD 27,18% batal) &amp; <code>PipelineModel</code> di HDFS</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+<h2>3. Tahap 1–3: HDFS, Profiling Veracity, dan ETL Parquet</h2>
+<p>Data mentah diunggah ke <code>/user/kaky/tidarmart/raw/...</code> di HDFS dengan faktor replikasi <code>1</code> (mode <em>pseudo-distributed</em> pada satu DataNode lokal, berbeda dengan klaster produksi yang memakai replikasi <code>3</code> untuk <em>fault tolerance</em>). Direktori <code>raw</code> dipisahkan dari <code>curated</code> agar data asli tetap <em>immutable</em> sebagai <em>checkpoint</em>.</p>
+<p>Pada Tahap 2, pembacaan CSV dan JSON menggunakan skema eksplisit <code>StructType</code> untuk menghindari pembacaan ganda seperti pada <code>inferSchema</code>. Deteksi outlier <code>qty</code> memakai kuantil (<code>approxQuantile</code>) dan batas atas IQR (<code>Q3 + 1.5 × IQR = 12.0</code>), yang menangkap nilai ekstrem <code>999</code>.</p>
+
+<table>
+  <thead>
+    <tr><th>Metrik Kualitas Data</th><th>Sebelum Pembersihan</th><th>Sesudah Pembersihan</th><th>Aturan &amp; Alasan</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Total Baris</td><td>2.010.000</td><td>~1.985.000</td><td>Hanya ~1,25% baris duplikat/rusak terbuang</td></tr>
+    <tr><td>Duplikat <code>order_id</code></td><td>10.000 (0,50%)</td><td>0</td><td><code>dropDuplicates(["order_id"])</code> cegah hitung ganda</td></tr>
+    <tr><td>Null <code>qty</code> / <code>harga_satuan</code></td><td>5.993 / 6.048 (0,30%)</td><td>0 / 0</td><td>Dibuang agar tidak mengarang angka transaksi</td></tr>
+    <tr><td>Harga Negatif (&le; 0)</td><td>2.081 (0,10%)</td><td>0</td><td>Dibuang karena data korup</td></tr>
+    <tr><td>Outlier <code>qty (&gt; 12.0)</code></td><td>1.063 (0,053%)</td><td>0</td><td>Dibuang berdasarkan batas IQR (menangkap <code>999</code>)</td></tr>
+    <tr><td>Variasi Penulisan Kota</td><td>24 variasi</td><td>8 kota standar</td><td>Normalisasi <code>initcap(trim(kota))</code></td></tr>
+  </tbody>
+</table>
+
+<p>Data bersih disimpan ke HDFS dalam format Parquet dengan <code>partitionBy("bulan")</code> (6 partisi: <code>2026-01</code> s/d <code>2026-06</code>) untuk mempercepat <em>partition pruning</em> pada kueri tren waktu tanpa menimbulkan masalah <em>small files</em>. Uji eksekusi agregasi yang sama menunjukkan Parquet rata-rata <strong>~2,6&times; lebih cepat</strong> dibanding CSV (CSV 5–8 detik vs Parquet 2–3 detik).</p>
+
+<h2>4. Tahap 4: Analitik Batch &amp; Temuan Varian 0</h2>
+<p>Lima analisis inti (<code>A–E</code>) dijalankan pada data Parquet bersih: join dimensi <code>produk</code> dan <code>pelanggan</code> menggunakan <code>F.broadcast()</code> (menghindari <em>shuffle</em> 2 juta baris transaksi), tren bulanan dengan <code>lag()</code> (Februari turun -9,47% karena 28 hari, Maret pulih +10,43%), Top-5 produk per kota dengan <code>dense_rank()</code>, serta <em>running total</em> dan <em>7-day moving average</em> per kategori. Penulisan ulang Analisis C dengan Spark SQL (<code>createOrReplaceTempView</code>) menghasilkan <strong>0 selisih baris</strong> dan <em>Physical Plan</em> (<code>BroadcastHashJoin</code> + <code>Window</code>) yang identik.</p>
+
+<p>Pada <strong>Varian 0 (Fokus Pembatalan &amp; Logistik)</strong>, ditemukan tiga pola utama:</p>
+<ul>
+  <li><strong>Metode Pembayaran (4F):</strong> <strong>COD</strong> memiliki tingkat pembatalan tertinggi (<strong>27,18%</strong>) dibanding Kartu Kredit (17,96%), Transfer Bank (17,88%), dan E-Wallet (17,83%). Kombinasi paling berisiko adalah <strong>Kebumen + COD (29,34%)</strong>.</li>
+  <li><strong>Jarak Pengiriman (4G):</strong> Tingkat pembatalan meningkat seiring bertambahnya jarak pengiriman karena rute jauh memperpanjang <code>lama_kirim_hari</code>.</li>
+  <li><strong>Kerugian Omzet per Kota (4H):</strong> Tiga kota dengan kerugian omzet terbesar adalah <strong>Kebumen (Rp 63,95 M | 53.693 batal)</strong>, <strong>Yogyakarta (Rp 61,63 M | 52.510 batal)</strong>, dan <strong>Solo (Rp 60,86 M | 51.112 batal)</strong>.</li>
+</ul>
+
+<div class="img-box">
+  <img src="/mnt/alterra/repos/praktikum-big-data/proyek-akhir/grafik_4g_pembatalan_jarak.png" alt="Grafik Pembatalan per Bucket Jarak" style="max-height: 230px;">
+  <div class="caption">Gambar 2. Tingkat pembatalan pesanan berdasarkan bucket jarak pengiriman (Tahap 4G).</div>
+</div>
+
+<div class="page-break"></div>
+<h2>5. Tahap 5: Penyimpanan NoSQL (MongoDB)</h2>
+<p>Data <code>pelanggan.json</code> (50.000 dokumen) dan <code>produk.json</code> (5.000 dokumen) dimuat ke database <code>tidarmart</code> di MongoDB. Format dokumen cocok untuk <code>produk.json</code> karena atributnya bervariasi per kategori (misal <code>garansi_bulan</code> hanya di Elektronik, <code>ukuran</code> di Fashion, serta array opsional <code>tags</code>) sehingga tidak membuang kolom <code>NULL</code> seperti di SQL.</p>
+<p>Ringkasan <strong>Profil Pelanggan 360</strong> hasil Spark dialirkan lewat <code>toLocalIterator()</code> dan ditulis per <strong>5.000 dokumen</strong> (<code>insert_many</code>) agar mematuhi batas memori. Pengujian <code>explain("executionStats")</code> pada <code>pelanggan_id</code> membuktikan perubahan dari <code>COLLSCAN</code> (memindai 50.000 dokumen) menjadi <code>IXSCAN</code> (lompat langsung lewat indeks B-Tree).</p>
+<div class="callout">
+  <strong>Kapan Parquet/HDFS vs MongoDB:</strong> Gunakan <strong>Parquet/HDFS</strong> untuk analitik batch jutaan baris dan pelatihan MLlib (OLAP); gunakan <strong>MongoDB</strong> untuk <em>real-time lookup</em> profil pelanggan atau katalog produk bervariasi pada aplikasi/API (OLTP).
+</div>
+
+<h2>6. Tahap 6: Pemrosesan Real-Time (Structured Streaming)</h2>
+<p>Aliran 20 file micro-batch dijalankan dari folder lokal <code>stream_staging/</code> agar simulasi demo cepat dan deterministik. Query 1 (agregasi window 1 jam per kota) memakai <code>outputMode("complete")</code> dengan <code>memory</code> sink (mengikuti pola Pertemuan 10) agar bisa langsung di-query dengan <code>spark.sql()</code>. Query 2 (deteksi anomali <code>total_nilai &gt; P99.9</code>) memakai <code>outputMode("append")</code> ke Parquet sink.</p>
+<p>Saat batch <code>stream_11..20.csv</code> ditambahkan setelah <code>stream_01..10.csv</code>, jumlah pesanan di Solo (06:00–07:00) naik dari <strong>242 menjadi 536</strong> (omzet Rp 2,07 M &rarr; Rp 2,42 M), dan transaksi anomali bertambah dari <strong>26 menjadi 48</strong> baris. Seluruh query dihentikan bersih dengan <code>query.stop()</code>.</p>
+
+<div class="page-break"></div>
+<h2>7. Tahap 7: Machine Learning dengan MLlib</h2>
+<p>Dua model dibangun menggunakan <code>Pipeline</code> pada sampel latih 25% (hemat RAM <code>1536m</code>) dan dievaluasi pada <em>test set</em> 20% yang bersih:</p>
+<table>
+  <thead>
+    <tr><th>Tugas &amp; Model</th><th>Metrik Utama</th><th>Catatan Evaluasi</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Model 1 — LogisticRegression</strong> (Klasifikasi Batal)</td><td><strong>AUC 0.6113</strong> | Acc 0.6000 | <strong>F1 0.6381</strong></td><td>Terbaik; memakai <code>weightCol</code> untuk kelas ~20% batal</td></tr>
+    <tr><td>Model 1 — RandomForestClassifier (30, d=6)</td><td>AUC 0.6079 | Acc 0.5757 | F1 0.6173</td><td>Baseline pohon keputusan</td></tr>
+    <tr><td>Model 1 — Eksperimen RF (50, d=8 + FE)</td><td>AUC 0.6084 | F1 0.6262</td><td>Naik dari baseline RF berkat fitur <code>flag_cod</code> &amp; rasio jarak/berat</td></tr>
+    <tr><td><strong>Model 2 — LinearRegression</strong> (<code>lama_kirim_hari</code>)</td><td><strong>RMSE 0.6656 hari</strong> | <strong>R&sup2; 0.7346</strong></td><td>Terbaik; dipilih karena selaras dengan Varian 0 Logistik</td></tr>
+    <tr><td>Model 2 — RandomForestRegressor (30, d=6)</td><td>RMSE 0.7097 hari | R&sup2; 0.6982</td><td>Lebih lambat &amp; R&sup2; lebih rendah untuk hubungan linear</td></tr>
+  </tbody>
+</table>
+<p>Accuracy saja menyesatkan pada kelas tidak seimbang (~80% selesai) karena model yang menebak semua pesanan *Selesai* tetap mendapat Accuracy ~80%. Kedua <code>PipelineModel</code> disimpan ke HDFS dan diverifikasi dengan <code>PipelineModel.load()</code> menghasilkan <strong>0 selisih prediksi</strong>.</p>
+
+<div class="page-break"></div>
+<h2>8. Tahap 8: Integrasi, Studi Sumber Daya, Troubleshooting, &amp; Rekomendasi</h2>
+<p>Model klasifikasi dari HDFS dimuat ulang dan diterapkan langsung pada data <em>streaming</em> untuk memberi skor <code>risiko_batal</code>; pesanan berisiko tinggi (<code>&ge; 0.5</code>) otomatis ditulis ke sink Parquet terpisah. Pada studi sumber daya, perbandingan <code>spark.sql.shuffle.partitions = 4</code> vs <code>200</code> menunjukkan bahwa dengan data hasil agregasi kecil (<code>37.4 KiB</code> shuffle) dan AQE aktif, <code>partitions = 4</code> jauh lebih efisien tanpa overhead ratusan task kosong.</p>
+
+<div class="img-box">
+  <img src="/mnt/alterra/repos/praktikum-big-data/proyek-akhir/screenshots/8-localhost-4040-stages.png" alt="Spark UI Stages" style="max-height: 225px;">
+  <div class="caption">Gambar 3. Tangkapan layar Spark UI (<code>127.0.0.1:4040/stages/</code>) menunjukkan eksekusi 1/1 dan 2/2 task.</div>
+</div>
+
+<h3>Troubleshooting Log</h3>
+<ol>
+  <li><strong>Konflik Java 25 vs Java 11:</strong> Sistem default memakai Java 25, sehingga Spark/Hadoop gagal. Diatasi dengan mengunci <code>JAVA_HOME=/usr/lib/jvm/java-11-openjdk</code> di sel inisialisasi notebook.</li>
+  <li><strong>MongoDB Crash (<code>Illegal instruction</code>):</strong> CPU tidak mendukung instruksi AVX yang disyaratkan paket resmi MongoDB. Diatasi menggunakan build Non-AVX <code>MongoDB v4.4.29</code> via <code>mongodb.service</code>.</li>
+  <li><strong><code>start-dfs.sh</code> Connection Refused &amp; Cookie Spark UI:</strong> <code>sshd</code> belum aktif sehingga SSH ke <code>localhost:22</code> ditolak (diatasi dengan <code>systemctl start sshd</code>), dan warning cookie <code>8193&gt;8192</code> diatasi dengan membuka Spark UI lewat <code>127.0.0.1:4040</code>.</li>
+</ol>
+
+<h3>Rekomendasi Bisnis &amp; Rencana Scaling 1.000&times;</h3>
+<ul>
+  <li><strong>Mitigasi COD di Kota Jarak Jauh:</strong> Terapkan verifikasi OTP/DP kecil untuk pesanan COD di <strong>Kebumen (29,34% batal)</strong>, <strong>Yogyakarta (28,75%)</strong>, dan <strong>Solo (27,99%)</strong>.</li>
+  <li><strong>Perbaikan SLA Logistik:</strong> Tambah hub transit regional untuk rute &gt;120 km guna menekan <code>lama_kirim_hari</code> dan menyelamatkan potensi kerugian omzet (Rp 63,95 M di Kebumen saja).</li>
+  <li><strong>Peringatan Dini Real-Time:</strong> Aktifkan skoring risiko pembatalan pada aliran pesanan masuk agar tim CS dapat mengonfirmasi pesanan berisiko tinggi (<code>&ge; 0.5</code>) sebelum dikirim.</li>
+  <li><strong>Rencana Scaling 1.000&times; (~2 Miliar Baris):</strong> Pindahkan penyimpanan ke HDFS multi-node atau Cloud Object Storage (S3) dengan format Delta Lake/Iceberg, jalankan Spark di atas klaster YARN/Kubernetes, ganti pembacaan file streaming dengan <strong>Apache Kafka</strong>, dan gunakan <strong>MongoDB Sharded Cluster</strong> dengan Replica Set.</li>
+</ul>
+
+</body>
+</html>

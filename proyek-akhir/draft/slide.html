@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>TidarMart Data Platform — Slide Presentasi</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #242424;
+    background: #fff;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    padding: 58px 76px;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .tag {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1a8917;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 52px;
+    line-height: 1.15;
+    margin: 0 0 18px 0;
+    color: #111;
+  }
+  h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    line-height: 1.2;
+    margin: 0 0 24px 0;
+    color: #111;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 12px;
+  }
+  p, li {
+    font-size: 21px;
+    line-height: 1.5;
+    color: #333;
+  }
+  ul { margin: 0; padding-left: 26px; }
+  li { margin-bottom: 12px; }
+  .footer {
+    font-size: 14px;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 18px;
+    margin-top: 8px;
+  }
+  th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+  }
+  th {
+    background: #fafafa;
+    font-weight: 700;
+    border-top: 2px solid #ccc;
+    border-bottom: 2px solid #ccc;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .card {
+    background: #fafafa;
+    border-left: 4px solid #1a8917;
+    padding: 18px 22px;
+    border-radius: 4px;
+  }
+  .big-num { font-size: 38px; font-weight: 800; color: #111; margin: 4px 0; }
+  code { background: #f2f2f2; padding: 2px 6px; border-radius: 4px; font-size: 18px; }
+  img { max-width: 100%; border: 1px solid #e0e0e0; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Cover -->
+<div class="slide">
+  <div>
+    <div class="tag">Proyek Akhir Praktikum Big Data &mdash; Universitas Tidar</div>
+    <h1 style="margin-top: 40px;">TidarMart Data Platform</h1>
+    <p style="font-size: 26px; color: #555; max-width: 900px;">Analitik Big Data <em>End-to-End</em> pada Resource Terbatas (1,5 GB Driver Memory): HDFS, PySpark ETL, MongoDB, Structured Streaming, dan MLlib.</p>
+  </div>
+  <div style="margin-bottom: 30px;">
+    <p style="font-size: 22px; margin: 0;"><strong>Sholahuddin Ahmad</strong> &nbsp;|&nbsp; NPM <code>2505060070</code></p>
+    <p style="font-size: 18px; color: #666; margin: 6px 0 0 0;">Seed: <code>60070</code> &nbsp;&bull;&nbsp; Varian Bisnis: <strong>0 (Fokus Pembatalan &amp; Logistik)</strong></p>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 1 / 10</span></div>
+</div>
+
+<!-- Slide 2: Masalah Bisnis -->
+<div class="slide">
+  <div>
+    <div class="tag">01 &mdash; Latar Belakang</div>
+    <h2>Masalah Bisnis TidarMart</h2>
+    <div class="grid2" style="margin-top: 20px;">
+      <div>
+        <ul>
+          <li><strong>Volume Melonjak:</strong> &gt;2 juta baris log transaksi di 8 kota Jateng &amp; DIY; spreadsheet manual gagal membuka data.</li>
+          <li><strong>Data Tidak Konsisten:</strong> Duplikat <code>order_id</code>, nilai kosong, harga negatif, outlier <code>qty=999</code>, dan inkonsistensi nama kota.</li>
+          <li><strong>Tanpa Peringatan Dini:</strong> Belum ada sistem deteksi dini untuk pesanan berisiko dibatalkan (terutama COD &amp; jarak jauh).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="tag">Batasan Resource</div>
+        <div class="big-num">1536 MB</div>
+        <p style="font-size: 18px; margin: 0;"><code>local[2]</code>, <code>shuffle.partitions=4</code>, <code>adaptive.enabled=true</code>, tanpa <code>collect()</code> &gt; 10.000 baris.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 2 / 10</span></div>
+</div>
+
+<!-- Slide 3: Arsitektur & 5V -->
+<div class="slide">
+  <div>
+    <div class="tag">02 &mdash; Arsitektur &amp; 5V</div>
+    <h2>Arsitektur Pipeline &amp; Bukti 5V</h2>
+    <table>
+      <thead><tr><th>5V</th><th>Implementasi di Proyek</th><th>Bukti Konkret</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Volume</strong></td><td>2,01 juta baris CSV di HDFS</td><td><code>hdfs dfs -du -h</code>, <code>hdfs fsck</code>, CSV vs Parquet</td></tr>
+        <tr><td><strong>Velocity</strong></td><td>20 micro-batch (100k baris) Streaming</td><td>Solo (06:00) 242 &rarr; 536 pesanan; anomali 26 &rarr; 48</td></tr>
+        <tr><td><strong>Variety</strong></td><td>CSV + JSONL Pelanggan + JSONL Produk</td><td><code>StructType</code> eksplisit, array <code>tags</code>, MongoDB</td></tr>
+        <tr><td><strong>Veracity</strong></td><td>Profil &amp; pembersihan 5 anomali data</td><td>Tabel Sebelum (2,01M) vs Sesudah (~1,985M)</td></tr>
+        <tr><td><strong>Value</strong></td><td>Analisis Varian 0 + MLlib + Stream Risk</td><td>Rekomendasi COD/SLA &amp; skoring <code>risiko_batal</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 3 / 10</span></div>
+</div>
+
+<!-- Slide 4: Veracity & Parquet -->
+<div class="slide">
+  <div>
+    <div class="tag">03 &mdash; Tahap 1–3: HDFS, Veracity, &amp; Parquet</div>
+    <h2>Pembersihan Data &amp; Efisiensi Parquet</h2>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead><tr><th>Anomali</th><th>Sebelum</th><th>Sesudah</th></tr></thead>
+          <tbody>
+            <tr><td>Duplikat <code>order_id</code></td><td>10.000 (0,50%)</td><td>0</td></tr>
+            <tr><td>Null <code>qty</code> / <code>harga</code></td><td>5.993 / 6.048</td><td>0 / 0</td></tr>
+            <tr><td>Harga &le; 0</td><td>2.081 (0,10%)</td><td>0</td></tr>
+            <tr><td>Outlier <code>qty &gt; 12</code></td><td>1.063 (0,053%)</td><td>0</td></tr>
+            <tr><td>Variasi Kota</td><td>24 variasi</td><td>8 kota</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="tag">Keputusan Desain</div>
+          <p style="font-size: 18px; margin: 0;">Data rusak (&lt;1%) <strong>dibuang</strong> agar tidak mengarang harga palsu. Disimpan ke Parquet dengan <code>partitionBy("bulan")</code> (6 partisi).</p>
+        </div>
+        <div class="card">
+          <div class="tag">Performa CSV vs Parquet</div>
+          <div class="big-num">~2,6&times; Lebih Cepat</div>
+          <p style="font-size: 18px; margin: 0;">CSV 5–8 detik vs Parquet 2–3 detik pada query agregasi yang sama.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 4 / 10</span></div>
+</div>
+
+<!-- Slide 5: Analitik Batch & Varian 0 -->
+<div class="slide">
+  <div>
+    <div class="tag">04 &mdash; Tahap 4: Analitik Batch &amp; Varian 0</div>
+    <h2>Temuan Logistik &amp; Pembatalan (Varian 0)</h2>
+    <div class="grid2">
+      <div>
+        <ul>
+          <li><strong>Broadcast Join &amp; Spark SQL:</strong> Analisis C (Top 5 Produk/Kota) via DataFrame vs Spark SQL menghasilkan <strong>0 selisih baris</strong>.</li>
+          <li><strong>Metode Paling Berisiko (4F):</strong> <strong>COD = 27,18% batal</strong> (tertinggi: <strong>Kebumen + COD = 29,34%</strong>).</li>
+          <li><strong>Top 3 Kota Merugi (4H):</strong>
+            <br>1. Kebumen: <strong>Rp 63,95 M</strong> (53.693 batal)
+            <br>2. Yogyakarta: <strong>Rp 61,63 M</strong> (52.510 batal)
+            <br>3. Solo: <strong>Rp 60,86 M</strong> (51.112 batal)</li>
+        </ul>
+      </div>
+      <div>
+        <img src="/mnt/alterra/repos/praktikum-big-data/proyek-akhir/grafik_4g_pembatalan_jarak.png" alt="Grafik 4G" style="max-height: 360px;">
+        <p style="font-size: 15px; color: #666; margin-top: 6px;">Grafik 4G: Pembatalan meningkat seiring jarak pengiriman.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 5 / 10</span></div>
+</div>
+
+<!-- Slide 6: MongoDB -->
+<div class="slide">
+  <div>
+    <div class="tag">05 &mdash; Tahap 5: NoSQL MongoDB</div>
+    <h2>Dokumen Fleksibel &amp; Indeks B-Tree</h2>
+    <div class="grid2" style="margin-top: 16px;">
+      <div class="card">
+        <div class="tag">Mengapa MongoDB?</div>
+        <p style="font-size: 19px;"><code>produk.json</code> memiliki atribut berbeda per kategori (<code>garansi_bulan</code>, <code>ukuran</code>, <code>penerbit</code>, array <code>tags</code>) sehingga bebas kolom <code>NULL</code> mubazir.</p>
+        <p style="font-size: 19px; margin-bottom: 0;"><strong>Profil Pelanggan 360</strong> ditulis batch 5.000 dokumen via <code>toLocalIterator()</code>.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Uji Indeks (explain)</div>
+        <p style="font-size: 19px;"><strong>Tanpa Indeks:</strong> <code>COLLSCAN</code> (memindai 50.000 dokumen satu per satu).</p>
+        <p style="font-size: 19px; margin-bottom: 0;"><strong>Dengan Indeks <code>pelanggan_id</code>:</strong> <code>IXSCAN</code> (lompat langsung lewat B-Tree).</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 6 / 10</span></div>
+</div>
+
+<!-- Slide 7: Structured Streaming -->
+<div class="slide">
+  <div>
+    <div class="tag">06 &mdash; Tahap 6: Pemrosesan Real-Time</div>
+    <h2>Structured Streaming: Window &amp; Anomali P99.9</h2>
+    <div class="grid2">
+      <div>
+        <ul>
+          <li><strong>Query 1 (Window 1 Jam/Kota):</strong> Memakai <code>complete</code> + <code>memory</code> sink (pola Pertemuan 10) agar bisa di-query via <code>spark.sql()</code>.</li>
+          <li><strong>Query 2 (Deteksi Anomali):</strong> Filter <code>total_nilai &gt; P99.9</code> (0,1% transaksi termahal) ke Parquet sink (<code>append</code>).</li>
+        </ul>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>Metrik</th><th>Batch 1 (01–10)</th><th>Batch 2 (11–20)</th></tr></thead>
+          <tbody>
+            <tr><td>Solo (06:00–07:00)</td><td>242 pesanan</td><td><strong>536 pesanan</strong></td></tr>
+            <tr><td>Omzet Solo (06:00)</td><td>Rp 2,07 M</td><td><strong>Rp 2,42 M</strong></td></tr>
+            <tr><td>Anomali (&gt; P99.9)</td><td>26 baris</td><td><strong>48 baris</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 7 / 10</span></div>
+</div>
+
+<!-- Slide 8: MLlib -->
+<div class="slide">
+  <div>
+    <div class="tag">07 &mdash; Tahap 7: Machine Learning (MLlib)</div>
+    <h2>Model Klasifikasi &amp; Regresi Logistik</h2>
+    <table>
+      <thead><tr><th>Model &amp; Algoritma</th><th>Metrik Evaluasi</th><th>Kesimpulan</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Model 1: LogisticRegression</strong></td><td><strong>AUC 0.6113</strong> | Acc 0.6000 | <strong>F1 0.6381</strong></td><td>Unggul (memakai <code>weightCol</code>)</td></tr>
+        <tr><td>Model 1: RandomForestClassifier</td><td>AUC 0.6079 | F1 0.6173 &rarr; <strong>0.6262</strong> (FE)</td><td>Eksperimen FE + tuning menaikkan F1</td></tr>
+        <tr><td><strong>Model 2: LinearRegression</strong></td><td><strong>RMSE 0.6656 hari</strong> | <strong>R&sup2; 0.7346</strong></td><td>Unggul untuk prediksi <code>lama_kirim_hari</code></td></tr>
+        <tr><td>Model 2: RandomForestRegressor</td><td>RMSE 0.7097 hari | R&sup2; 0.6982</td><td>Dipilih Model 2 agar selaras Varian 0</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size: 18px; margin-top: 14px;">Verifikasi <code>PipelineModel.load()</code> dari HDFS menghasilkan <strong>0 selisih prediksi</strong>.</p>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 8 / 10</span></div>
+</div>
+
+<!-- Slide 9: Integrasi & Spark UI -->
+<div class="slide">
+  <div>
+    <div class="tag">08 &mdash; Tahap 8: Integrasi &amp; Optimasi Resource</div>
+    <h2>Skoring Stream &amp; Spark UI (<code>4040/stages/</code>)</h2>
+    <div class="grid2">
+      <div>
+        <ul>
+          <li><strong>Integrasi Batch + Stream:</strong> <code>PipelineModel</code> dari HDFS memberi skor <code>risiko_batal</code> pada stream; risiko tinggi (<code>&ge; 0.5</code>) ditulis ke Parquet terpisah.</li>
+          <li><strong>Studi <code>shuffle.partitions = 4 vs 200</code>:</strong> Data shuffle akhir kecil (<code>37.4 KiB</code>) + AQE aktif membuat task cukup <code>1/1</code> atau <code>2/2</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <img src="/mnt/alterra/repos/praktikum-big-data/proyek-akhir/screenshots/8-localhost-4040-stages.png" alt="Spark UI" style="max-height: 360px;">
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>TidarMart Data Platform</span><span>Slide 9 / 10</span></div>
+</div>
+
+<!-- Slide 10: Rekomendasi & Scaling -->
+<div class="slide">
+  <div>
+    <div class="tag">09 &mdash; Penutup</div>
+    <h2>Rekomendasi Bisnis &amp; Rencana Scaling 1.000&times;</h2>
+    <div class="grid2">
+      <div>
+        <h3 style="font-size: 22px; margin-top: 0;">3 Rekomendasi Bisnis</h3>
+        <ul>
+          <li><strong>Mitigasi COD:</strong> Terapkan verifikasi OTP/DP kecil untuk COD di Kebumen (29,34%), Yogyakarta (28,75%), &amp; Solo (27,99%).</li>
+          <li><strong>Perbaikan SLA Logistik:</strong> Tambah hub transit rute &gt;120 km untuk menekan <code>lama_kirim_hari</code>.</li>
+          <li><strong>Alert Real-Time:</strong> Gunakan skor <code>risiko_batal &ge; 0.5</code> untuk konfirmasi CS sebelum kirim.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="tag">Arsitektur Skala 1.000&times; (~2 Miliar Baris)</div>
+        <ul style="font-size: 18px;">
+          <li><strong>Storage:</strong> HDFS Multi-Node / S3 + Delta Lake.</li>
+          <li><strong>Compute:</strong> Spark on YARN / Kubernetes.</li>
+          <li><strong>Streaming:</strong> Apache Kafka sebagai message broker.</li>
+          <li><strong>NoSQL:</strong> MongoDB Sharded Cluster + Replica Set.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Terima Kasih &mdash; Sholahuddin Ahmad (2505060070)</span><span>Slide 10 / 10</span></div>
+</div>
+
+</body>
+</html>

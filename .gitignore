@@ -29,6 +29,8 @@ Thumbs.db
 # Big Data / Datasets
 data/
 data_proyek/
+obs-studio-output/
+*.mp4
 stream_staging/
 stream_anomali_out/
 stream_anomali_chk/

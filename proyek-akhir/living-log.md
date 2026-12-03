@@ -357,3 +357,107 @@ Huddin me-*review* draf rencana dan memberikan komentar/pertanyaan klarifikasi s
 ## [2026-12-02 23:14 WIB] — Persiapan Rekaman Video Demo (`2505060070_Sholahuddin Ahmad_Demo.mp4`)
 - **Pertanyaan:** Bagaimana cara merekam video demo 3–5 menit dan mulai dari mana?
 - **Jawaban:** Disusun alur rekaman 3–5 menit: (1) Intro & cek HDFS (`jps`, `hdfs dfs -du -h`), (2) Tunjukkan notebook Tahap 1–5 sekilas, (3) Demo **live Tahap 6 (Streaming)** sebelum vs sesudah, (4) Demo **live Tahap 7–8 (`PipelineModel.load()` + skoring risiko stream)**, (5) Penutup `spark.stop()`.
+
+## [2026-12-02 23:20 WIB] — Checklist Reset & Urutan Service Sebelum Rekam Video Demo
+- **Pertanyaan:** Apa yang harus dihapus untuk reset dari awal sebelum rekam video demo, dan bagaimana urutan `systemctl`/MongoDB?
+- **Jawaban:** Tidak perlu menghapus `data_proyek/` atau HDFS. Folder streaming lokal (`stream_staging`, `stream_anomali_*`, `stream_risk_*`) sudah otomatis dibersihkan oleh `shutil.rmtree()` di kode. Cukup pastikan `sshd` & `start-dfs.sh` aktif sebelum rekam; `mongodb.service` tidak perlu dinyalakan jika video fokus ke demo live Tahap 6 & Tahap 8.
+
+## [2026-12-02 23:22 WIB] — Ringkasan Isi Wajib Video Demo (3–5 Menit)
+- **Pertanyaan:** Apa saja yang direkam di video demo?
+- **Jawaban:** (1) Cek HDFS (`jps`, `hdfs dfs -du -h`), (2) Scroll cepat hasil Tahap 1–5, (3) **Live run Tahap 6 (Streaming)** sebelum vs sesudah, (4) **Live run Tahap 8 (`PipelineModel.load` + skoring stream)** + Spark UI `4040` + `spark.stop()`.
+
+## [2026-12-02 23:26 WIB] — Alasan Video Demo Fokus ke 4 Bagian (3–5 Menit)
+- **Pertanyaan:** Mengapa hanya 4 bagian (tidak me-run ulang semua Tahap 1–8 dari awal)?
+- **Jawaban:** Sesuai PDF Bagian 9, video demo dibatasi **3–5 menit** sebagai cadangan demo langsung (*minimal streaming dan pemuatan model*). Jika me-run ulang seluruh Tahap 1–8 dari nol (HDFS upload + ETL 2 juta baris + training ML), durasinya akan jauh melebihi 5 menit.
+
+## [2026-12-02 23:28 WIB] — Konfirmasi "Pipeline Berjalan" di Video Demo
+- **Konfirmasi:** Ya, "menunjukkan pipeline berjalan" mencakup *scroll* alur Tahap 1–5 serta *live run* Tahap 6 (Streaming) dan Tahap 8 (pemuatan `PipelineModel` dari HDFS + skoring stream).
+
+## [2026-12-02 23:31 WIB] — Briefing Narasi Video Demo (Tahap 6 & Tahap 8)
+- **Permintaan:** Poin-poin penjelasan lisan untuk `stream_01..10`, `stream_11..20`, ambang `P99.9`, serta Tahap 8 saat merekam video demo.
+- **Status:** Disusun skrip singkat poin per poin untuk narasi demo.
+
+## [2026-12-02 23:55 WIB] — Klarifikasi Alur Query 1 vs Query 2 di Tahap 6
+- **Pertanyaan:** Apakah tabel agregasi Query 1 membuang transaksi anomali P99.9, atau berjalan terpisah?
+- **Jawaban:** Berjalan **paralel (terpisah)** dari sumber `df_stream` yang sama: Query 1 menghitung semua transaksi masuk per jam per kota, sedangkan Query 2 menyaring transaksi `> P99.9` ke sink terpisah sebagai peringatan dini (*alert*).
+
+## [2026-12-02 23:56 WIB] — Penjelasan Mengapa `P99.9` = Top 0,1%
+- **Pertanyaan:** Mengapa kita tahu anomalinya sekitar 0,1%?
+- **Jawaban:** Dari definisi **Persentil 99,9 (`P99.9`)**: 99,9% transaksi berada di bawah ambang tersebut, sehingga sisanya (`100% - 99,9% = 0,1%`) otomatis merupakan transaksi dengan nilai paling ekstrem/mahal (sesuai contoh di PDF Tahap 6).
+
+## [2026-12-02 23:57 WIB] — Alasan Memilih Ambang `P99.9`
+- **Pertanyaan:** Mengapa kita memutuskan memakai `P99.9`?
+- **Jawaban:** Pertama karena sesuai contoh di PDF Tahap 6; kedua secara bisnis agar sistem hanya memberi *alert* pada 0,1% transaksi paling ekstrem sehingga tidak membanjiri tim dengan *false alarm*.
+
+## [2026-12-03 07:16 WIB] — Verifikasi Ulang Aturan Video Demo di PDF Bagian 9
+- **Pertanyaan:** Apakah di PDF Bagian 9 yang direkam benar hanya Tahap 6 dan 8?
+- **Jawaban:** PDF meminta video 3–5 menit *"menunjukkan pipeline berjalan, termasuk streaming dan pemuatan model"*. Artinya tetap perlihatkan alur Tahap 1–5 secara ringkas (*scroll* hasil & cek HDFS), lalu jalankan secara *live* Tahap 6 (Streaming) dan Tahap 8 (pemuatan model HDFS + skoring stream).
+
+## [2026-12-03 07:17 WIB] — Penjelasan Istilah: Pipeline
+- **Pertanyaan:** Apa arti *pipeline*?
+- **Jawaban:** Alur kerja berurutan seperti jalur pipa/ban berjalan: output satu tahap otomatis menjadi input tahap berikutnya (HDFS `raw` -> ETL Parquet -> Analitik/MongoDB -> Streaming & MLlib).
+
+## [2026-12-03 07:19 WIB] — Penyesuaian Alur Video Demo (Kondisi Sakit)
+- **Pertanyaan:** Tidak bisa tampil di kamera OBS karena sakit; bagaimana alur video jika live Tahap 6, scroll Tahap 7, dan apa yang ditampilkan di Tahap 8?
+- **Jawaban:** Tidak perlu webcam (PDF hanya meminta *screen recording*). Alur ringan: cek HDFS -> scroll Tahap 1–5 -> **live run Tahap 6** -> scroll Tahap 7 -> **live run Tahap 8 Cell 1 (`PipelineModel.load` + skoring stream)** -> tunjukkan Spark UI `4040` -> `spark.stop()`.
+
+## [2026-12-03 07:22 WIB] — Klarifikasi Output `risiko_batal >= 0.5` vs Spark UI `4040`
+- **Pertanyaan:** Bagaimana cara melihat `risiko_batal >= 0.5` di `localhost:4040/stages/`?
+- **Jawaban:** `risiko_batal >= 0.5` dilihat di **output sel notebook** (`df_risk_res.show(10)`), bukan di Spark UI. Spark UI (`4040/stages/`) hanya menampilkan metrik eksekusi (stage, task, durasi, shuffle), bukan isi data.
+
+## [2026-12-03 07:23 WIB] — Verifikasi Keamanan *Restart & Run All* dari Awal sampai Akhir
+- **Pertanyaan:** Apakah perlu perintah hapus manual jika disuruh menjalankan dari awal sampai akhir, atau aman langsung *Run All*?
+- **Jawaban:** **Aman langsung *Restart Kernel & Run All Cells*** tanpa hapus manual, karena seluruh cell sudah memakai `-p`/`-f`, `mode("overwrite")`, `delete_many({})`, dan `shutil.rmtree()`. Cukup pastikan `start-dfs.sh` (dan `mongodb.service` untuk Tahap 5) menyala.
+
+## [2026-12-03 07:24 WIB] — Titik Mulai Rekaman Video Demo (Setelah `spark.stop()`)
+- **Pertanyaan:** `spark` sudah di-stop, mulai rekaman dari mana?
+- **Jawaban:** Jalankan dulu sel `spark_init` (dan baca `df_p` / `skema_transaksi`) **sebelum** menekan Record di OBS agar sesi Spark aktif. Setelah itu tekan Record → cek terminal (`jps`) → scroll Tahap 1–5 → *live run* Tahap 6 → scroll Tahap 7 → *live run* Tahap 8 Cell 1 → Spark UI `4040` → `spark.stop()`.
+
+## [2026-12-03 07:26 WIB] — Lokasi `df_p = spark.read.parquet(...)`
+- **Jawaban:** Ada di **Tahap 4 Cell 1** (`df_p = spark.read.parquet("hdfs://localhost:9000/user/kaky/tidarmart/curated/transaksi_parquet")`).
+
+## [2026-12-03 07:28 WIB] — Konfirmasi Final Alur Rekaman Video Demo
+- **Urutan:** Sebelum Record (`spark_init` + `skema_transaksi` + `df_p`) -> Saat Record (Terminal `jps` -> Scroll Tahap 1–5 -> Live Tahap 6 -> Scroll Tahap 7 -> Live Tahap 8 Cell 1 -> Spark UI `4040/stages/` -> `spark.stop()`).
+
+## [2026-12-03 07:37 WIB] — Troubleshooting: `Cannot call methods on a stopped SparkContext`
+- **Masalah:** Muncul `IllegalStateException: Cannot call methods on a stopped SparkContext` saat menjalankan `df_p = spark.read.parquet(...)`.
+- **Penyebab:** `SparkSession` sebelumnya sudah di-stop (`spark.stop()`), dan sel `spark_init` belum dijalankan ulang.
+- **Solusi:** **Restart Kernel** di JupyterLab lalu jalankan **Cell 1 (`spark_init`)** terlebih dahulu sebelum menjalankan sel Tahap 2 dan `df_p`.
+
+## [2026-12-03 08:04 WIB] — Rekaman Video Demo Selesai (18 Menit -> Perlu Dipotong ke 3–5 Menit)
+- **Status:** Rekaman video selesai (18 menit). Akan dipotong/concat menggunakan `ffmpeg` agar sesuai batas 3–5 menit di PDF Bagian 9.
+
+## [2026-12-03 08:12 WIB] — Edit Video Demo (`ffmpeg`: Hapus Audio & Percepat Segmen 09:56–16:14)
+- **Permintaan:** Menghapus suara latar belakang (`-an`), mempercepat segmen `09:56`–`16:14` (10×), dan menambahkan `obs-studio-output/` + `*.mp4` ke `.gitignore`.
+
+## [2026-12-03 08:28 WIB] — Video Demo Hasil Edit Selesai
+- **File:** `proyek-akhir/obs-studio-output/2026-12-03_07-45-32_edited.mp4` (`~48.5 MiB`, durasi `12:52`, tanpa audio, segmen `09:56–16:14` dipercepat 10×).
+- **Langkah Berikutnya:** User melakukan finishing pemotongan akhir menjadi **3–5 menit** dengan nama `2505060070_Sholahuddin Ahmad_Demo.mp4`.
+
+## [2026-12-03 08:36 WIB] — Panduan Adjust Speed di Video Editor (CapCut)
+- **Pertanyaan:** Bagaimana cara mengatur kecepatan (*speed*) klip di editor video (CapCut)?
+- **Jawaban:** Split klip di Timeline (`Ctrl+B` / ikon gunting) pada bagian awal & akhir yang ingin dipercepat, klik klip tersebut, lalu buka menu **Speed** (klik kanan klip → *Speed*, atau di panel kanan / ikon *Speed* di toolbar) dan atur ke `2x–5x` hingga total durasi 3–5 menit.
+
+## [2026-12-03 08:37 WIB] — Catatan Editor Video: Tidak Ada Menu Speed
+- **Temuan:** Editor video yang dipakai (OpenCut) belum memiliki fitur *Speed* di menu klik kanan/panel.
+- **Solusi:** Gunakan `Ctrl+B` (*Split*) + `Delete` untuk membuang bagian jeda/loading agar pas 3–5 menit, atau percepat segmen tertentu lewat `ffmpeg`.
+
+## [2026-12-03 08:39 WIB] — Finalisasi Video Demo: Percepat 3× (~4m17s) + Audio Cartoon On & On
+- **Permintaan:** Mempercepat `2026-12-03_07-45-32_edited.mp4` menjadi 3–5 menit (~4m17s dengan 3× speed) dan menambahkan audio *Cartoon - On & On* dari `obs-studio-output/`, output ke `2505060070_Sholahuddin Ahmad_Demo.mp4`.
+
+## [2026-12-03 08:45 WIB] — Video Demo Final Selesai!
+- **File:** `proyek-akhir/2505060070_Sholahuddin Ahmad_Demo.mp4` (`~30.1 MiB`, durasi **`04:17`**, 1280×720 30fps, audio *Cartoon - On & On*).
+
+## [2026-12-03 08:49 WIB] — Seluruh Luaran Final Selesai!
+- **Luaran yang Dibuat:**
+  1. `2505060070_Sholahuddin Ahmad_Info.txt` (`NPM`, `SEED=60070`, `VARIAN=0`, link repo)
+  2. `2505060070_Sholahuddin Ahmad_Laporan.pdf` (8 halaman, gaya editorial Medium.com)
+  3. `2505060070_Sholahuddin Ahmad_Slide.pdf` (10 slide 16:9)
+- **Status Proyek:** Seluruh 5 berkas luaran (`Proyek.ipynb`, `Laporan.pdf`, `Slide.pdf`, `Demo.mp4`, `Info.txt`) lengkap dan siap di-upload ke Google Drive!
+
+## [2026-12-03 09:17 WIB] — Feedback Desain Laporan & Slide (Opsi Kolaborasi)
+- **Masukan User:** PDF saat ini masih terasa *AI slop* dan PDF tidak bisa diedit langsung; butuh format yang bisa di-update bersama sesuai arahan desain user.
+- **Rekomendasi:** (1) Simpan source `laporan.html` & `slide.html` di `proyek-akhir/` agar bisa di-preview di browser, diedit bareng, dan di-render ulang ke PDF via `brave --headless`; atau (2) Edit visual di Google Docs/Slides/Canva/Figma lalu export PDF; atau (3) `.pptx` untuk Slide.
+
+## [2026-12-03 09:18 WIB] — Memilih Opsi 1 (HTML + CSS di `proyek-akhir/draft/`)
+- **Tindakan:** Menyalin `laporan.html` dan `slide.html` ke `proyek-akhir/draft/` agar user bisa preview di browser dan memberi arahan desain.

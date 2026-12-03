@@ -1,0 +1,5 @@
+NPM     : 2505060070
+Nama    : Sholahuddin Ahmad
+SEED    : 60070
+VARIAN  : 0 (Fokus Pembatalan dan Logistik)
+Repo    : https://github.com/McWooden/praktikum-big-data.git
