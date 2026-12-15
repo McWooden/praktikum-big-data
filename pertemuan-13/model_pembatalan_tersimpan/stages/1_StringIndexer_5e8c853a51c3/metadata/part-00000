@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.StringIndexerModel","timestamp":1797219141188,"sparkVersion":"3.5.9","uid":"StringIndexer_5e8c853a51c3","paramMap":{"outputCol":"kota_idx","inputCol":"kota"},"defaultParamMap":{"outputCol":"StringIndexer_5e8c853a51c3__output","stringOrderType":"frequencyDesc","handleInvalid":"error"}}
